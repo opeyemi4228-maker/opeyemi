@@ -12,10 +12,11 @@
 // latest). Leave out greetings and sign-offs ("Good morning", "Have a
 // blessed day"); the page adds its own signature. The body is a list of
 // blocks, each one of:
-//   { type: "p", text }                 a paragraph
+//   { type: "p", text, label? }         a paragraph, with an optional bold lead-in
 //   { type: "verse", text, ref }        scripture, set as a pull quote
 //   { type: "lines", lines: [] }        short lines read as one beat
-//   { type: "list", intro, items: [{ title, body }] }   numbered points
+//   { type: "list", intro, items: [{ title, body? }] }  numbered points
+//   { type: "areas", intro, items: [{ title, body }] }  unnumbered pairs
 //   { type: "close", lines: [] }        the closing line, set large
 
 import { siteConfig } from "@/data/site";
@@ -57,6 +58,48 @@ export const wordsOnMarble = {
   platforms: ["youtube", "instagram", "tiktok", "linkedin"],
 
   editions: [
+    {
+      slug: "change-and-the-benefit-of-a-new-season",
+      date: "2026-11-30",
+      title: "Change and the Benefit of a New Season",
+      summary: "Change is not punishment, it is preparation.",
+      body: [
+        { type: "verse", text: "To every thing there is a season...", ref: "Ecclesiastes 3:1" },
+        {
+          type: "p",
+          label: "The Principle:",
+          text: "Nothing grows without changing seasons. Change is not punishment, it is preparation.",
+        },
+        { type: "p", text: "Tomorrow, December begins. A fresh start to go again." },
+        {
+          type: "areas",
+          intro: "The Benefit touches every area:",
+          items: [
+            { title: "Spiritually", body: "fresh grace." },
+            { title: "Personally", body: "refreshment." },
+            { title: "Career & Business", body: "new strategies." },
+            { title: "Relationships", body: "forgiveness & recommitment." },
+            { title: "Finance & Health", body: "new discipline." },
+          ],
+        },
+        {
+          type: "list",
+          intro: "What do you do in a new season?",
+          boldIntro: true,
+          items: [
+            { title: "Let go of November." },
+            { title: "Renew your mind." },
+            { title: "Recommit to purpose." },
+            { title: "Move with faith." },
+          ],
+        },
+        {
+          type: "p",
+          text: "Don’t fear change. The real fear is remaining the same when God is calling you to move.",
+        },
+        { type: "close", lines: ["Fresh start. Fresh grace. Fresh fire.", "Welcome to your New Season."] },
+      ],
+    },
     {
       slug: "the-rest-principle",
       date: "2026-11-27",

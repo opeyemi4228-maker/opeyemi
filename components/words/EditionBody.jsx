@@ -30,7 +30,9 @@ function Block({ block }) {
     case "list":
       return (
         <div className="my-10">
-          {block.intro && <p className="text-[19px] leading-[1.8] text-graphite">{block.intro}</p>}
+          {block.intro && (
+            <p className={`text-[19px] leading-[1.8] ${block.boldIntro ? "font-semibold text-ink" : "text-graphite"}`}>{block.intro}</p>
+          )}
           <ol className="mt-5 divide-y divide-hairline border-y border-hairline">
             {block.items.map((item, i) => (
               <li key={item.title} className="grid grid-cols-[3rem_minmax(0,1fr)] gap-x-2 py-6">
@@ -41,11 +43,27 @@ function Block({ block }) {
                   <span className="block font-display text-xl leading-tight font-extrabold tracking-[-0.02em] text-ink">
                     {item.title}
                   </span>
-                  <span className="mt-2 block text-[17px] leading-relaxed text-graphite">{item.body}</span>
+                  {item.body && (
+                    <span className="mt-2 block text-[17px] leading-relaxed text-graphite">{item.body}</span>
+                  )}
                 </span>
               </li>
             ))}
           </ol>
+        </div>
+      );
+    case "areas":
+      return (
+        <div className="my-10">
+          <p className="text-[19px] leading-[1.8] font-semibold text-ink">{block.intro}</p>
+          <dl className="mt-5 divide-y divide-hairline border-y border-hairline">
+            {block.items.map((item) => (
+              <div key={item.title} className="grid gap-1 py-4 sm:grid-cols-2 sm:items-baseline sm:gap-6">
+                <dt className="font-display text-lg leading-tight font-extrabold tracking-[-0.02em] text-ink">{item.title}</dt>
+                <dd className="text-[17px] leading-relaxed text-graphite">{item.body}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       );
     case "close":
@@ -59,7 +77,12 @@ function Block({ block }) {
         </p>
       );
     default:
-      return <p className="my-6 text-[19px] leading-[1.8] text-graphite">{block.text}</p>;
+      return (
+        <p className="my-6 text-[19px] leading-[1.8] text-graphite">
+          {block.label && <strong className="font-bold text-ink">{block.label} </strong>}
+          {block.text}
+        </p>
+      );
   }
 }
 
