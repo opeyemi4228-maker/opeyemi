@@ -31,7 +31,7 @@ const pillars = [
     proofs: [
       "National Vice President, Nigerian Universities Engineering Students Association",
       "Four national leadership mandates, 2021 to 2024",
-      "Writes Words on Marble, twice a week, on excellence and competence",
+      "Writes Words on Marble daily: principles from scripture for life and work",
     ],
   },
 ];
@@ -51,8 +51,8 @@ export default function WhoIs() {
               className="font-display text-[clamp(1.7rem,3.6vw,3rem)] leading-[1.12] font-extrabold tracking-[-0.035em] text-ink"
             >
               A registered engineer who builds the products and systems organisations run on,
-              <span className="text-slate"> and the company that delivers them: </span>
-              <span className="text-gold-ink">BitLayerX Technologies.</span>
+              <span className="text-slate"> and writes, every day, on the principles that make </span>
+              <span className="text-gold-ink">a life worth building.</span>
             </SplitReveal>
           </div>
         </div>

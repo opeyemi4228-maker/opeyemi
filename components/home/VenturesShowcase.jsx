@@ -137,7 +137,7 @@ export default function VenturesShowcase() {
   return (
     <section className="bg-paper py-16 sm:py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading index="02" eyebrow="What he leads" title="What is" accent={`${org.short}?`} />
+        <SectionHeading index="03" eyebrow="What he leads" title="What is" accent={`${org.short}?`} />
         <ScrollReveal>
           <OrgFeature org={org} />
         </ScrollReveal>

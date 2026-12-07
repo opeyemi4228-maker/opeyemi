@@ -13,14 +13,14 @@ import PillLink from "@/components/ui/PillLink";
 import CTA from "@/components/home/CTA";
 import EditionBody from "@/components/words/EditionBody";
 import EditionList from "@/components/words/EditionList";
-import { wordsOnMarble, editionDate, editionRefs, whatsappHref } from "@/data/wordsOnMarble";
+import { wordsOnMarble, editionDate, editionRefsShort, whatsappHref } from "@/data/wordsOnMarble";
 import { siteConfig } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Words on Marble",
   description:
-    "Words on Marble is Opeyemi T. Ojurongbe's twice-weekly note on excellence, faith, wisdom and work: one principle, grounded in scripture, delivered by email and WhatsApp, with videos and posts on YouTube, Instagram, TikTok and LinkedIn.",
+    "Words on Marble is Opeyemi T. Ojurongbe's daily note: one principle from scripture for life, leadership and work, delivered by email and WhatsApp, with videos and posts on YouTube, Instagram, TikTok and LinkedIn.",
   path: "/words-on-marble",
 });
 
@@ -68,7 +68,7 @@ export default function WordsOnMarblePage() {
               <div>
                 <dt className="text-[10px] font-bold tracking-[0.22em] text-slate uppercase">Scripture</dt>
                 <dd className="mt-1.5 space-y-1 text-[15px] font-semibold text-ink">
-                  {editionRefs(latest).map((r) => (
+                  {editionRefsShort(latest, 5).map((r) => (
                     <span key={r} className="block">
                       {r}
                     </span>
@@ -78,7 +78,7 @@ export default function WordsOnMarblePage() {
             </dl>
             <div className="mt-10 hidden flex-col items-start gap-4 lg:flex">
               <PillLink href="#subscribe" tone="gold">
-                Receive it twice a week
+                Receive it daily
               </PillLink>
               <a
                 href={whatsappHref()}
@@ -93,17 +93,20 @@ export default function WordsOnMarblePage() {
 
           <article className="max-w-2xl">
             <p className="text-[11px] font-bold tracking-[0.2em] text-gold-ink uppercase lg:hidden">
-              {[editionDate(latest), ...editionRefs(latest)].filter(Boolean).join(" · ")}
+              {[editionDate(latest), ...editionRefsShort(latest)].filter(Boolean).join(" · ")}
             </p>
             <h2 className="mt-4 font-display text-[clamp(2.25rem,5.5vw,4rem)] leading-[0.98] font-black tracking-[-0.045em] text-ink lg:mt-0">
               {latest.title}
             </h2>
+            {latest.subtitle && (
+              <p className="mt-4 text-xl leading-snug font-semibold text-slate sm:text-2xl">{latest.subtitle}</p>
+            )}
             <div className="mt-10">
               <EditionBody edition={latest} />
             </div>
             <div className="mt-10 flex flex-wrap gap-3 lg:hidden">
               <PillLink href="#subscribe" tone="gold">
-                Receive it twice a week
+                Receive it daily
               </PillLink>
             </div>
           </article>

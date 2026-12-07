@@ -1,6 +1,6 @@
 "use client";
 
-// Words on Marble signup: the twice-weekly note, by email or on WhatsApp.
+// Words on Marble signup: the daily note, by email or on WhatsApp.
 // The email form saves the address for the dashboard's subscriber list and
 // falls back to an email to the owner if the database is unreachable. The
 // WhatsApp button uses the invite link in data/wordsOnMarble.js, or, until
@@ -45,8 +45,8 @@ export default function Newsletter() {
             Words worth <span className="text-gold">carving.</span>
           </h2>
           <p className="mt-4 max-w-md text-[15px] leading-relaxed text-fog">
-            A short note twice a week on excellence, competence, wisdom and
-            work. By email or on WhatsApp. One idea, set down plainly.
+            One principle from scripture, every day, for life, leadership and
+            work. By email or on WhatsApp. Read in a minute; kept for longer.
           </p>
         </div>
 

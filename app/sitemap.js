@@ -14,7 +14,7 @@ export default function sitemap() {
     { path: "/about", priority: 0.9, changeFrequency: "monthly" },
     { path: "/ventures", priority: 0.9, changeFrequency: "monthly" },
     { path: "/ventures/bitlayerx", priority: 0.85, changeFrequency: "monthly" },
-    { path: "/words-on-marble", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/words-on-marble", priority: 0.9, changeFrequency: "daily" },
     { path: "/insights", priority: 0.9, changeFrequency: "weekly" },
     { path: "/speaking", priority: 0.8, changeFrequency: "monthly" },
     { path: "/media", priority: 0.7, changeFrequency: "monthly" },

@@ -9,7 +9,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import SplitReveal from "@/components/ui/SplitReveal";
 import Newsletter from "@/components/shared/Newsletter";
 import EditionBody from "@/components/words/EditionBody";
-import { wordsOnMarble, editionBySlug, editionDate, editionRefs } from "@/data/wordsOnMarble";
+import { wordsOnMarble, editionBySlug, editionDate, editionRefsShort } from "@/data/wordsOnMarble";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -38,7 +38,7 @@ export default async function EditionPage({ params }) {
   const i = all.findIndex((e) => e.slug === slug);
   const newer = all[i - 1];
   const older = all[i + 1];
-  const meta = [editionDate(edition), ...editionRefs(edition)].filter(Boolean);
+  const meta = [editionDate(edition), ...editionRefsShort(edition)].filter(Boolean);
 
   return (
     <>
@@ -60,6 +60,9 @@ export default async function EditionPage({ params }) {
           >
             {edition.title}
           </SplitReveal>
+          {edition.subtitle && (
+            <p className="mt-5 text-xl leading-snug font-semibold text-slate sm:text-2xl">{edition.subtitle}</p>
+          )}
           <div className="mt-12 border-t border-hairline pt-10">
             <EditionBody edition={edition} />
           </div>

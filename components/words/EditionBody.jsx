@@ -6,6 +6,19 @@
 
 import { wordsOnMarble } from "@/data/wordsOnMarble";
 
+// "**word**" → bold, so an edition keeps the emphasis it was written with.
+function Rich({ text }) {
+  return text.split(/(\*\*[^*]+\*\*)/).map((part, i) =>
+    part.startsWith("**") ? (
+      <strong key={i} className="font-bold text-ink">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      part
+    ),
+  );
+}
+
 function Block({ block }) {
   switch (block.type) {
     case "verse":
@@ -17,12 +30,20 @@ function Block({ block }) {
           <figcaption className="mt-3 text-[11px] font-bold tracking-[0.2em] text-gold-ink uppercase">{block.ref}</figcaption>
         </figure>
       );
+    case "h":
+      return (
+        <h3 className="mt-14 mb-2 font-display text-[clamp(1.35rem,2.6vw,1.75rem)] leading-tight font-extrabold tracking-[-0.025em] text-ink">
+          {block.text}
+        </h3>
+      );
     case "lines":
       return (
-        <p className="my-6 text-[19px] leading-[1.7] font-semibold text-ink">
+        <p
+          className={`my-6 text-[19px] leading-[1.7] ${block.weight === "normal" ? "text-graphite" : "font-semibold text-ink"}`}
+        >
           {block.lines.map((l, i) => (
             <span key={i} className="block">
-              {l}
+              <Rich text={l} />
             </span>
           ))}
         </p>
@@ -45,6 +66,16 @@ function Block({ block }) {
                   </span>
                   {item.body && (
                     <span className="mt-2 block text-[17px] leading-relaxed text-graphite">{item.body}</span>
+                  )}
+                  {item.verse && (
+                    <span className="mt-3 block border-l-2 border-gold/60 pl-4">
+                      <span className="block text-[16px] leading-relaxed font-medium text-graphite">
+                        &ldquo;{item.verse.text}&rdquo;
+                      </span>
+                      <span className="mt-1.5 block text-[10px] font-bold tracking-[0.2em] text-gold-ink uppercase">
+                        {item.verse.ref}
+                      </span>
+                    </span>
                   )}
                 </span>
               </li>
@@ -80,7 +111,7 @@ function Block({ block }) {
       return (
         <p className="my-6 text-[19px] leading-[1.8] text-graphite">
           {block.label && <strong className="font-bold text-ink">{block.label} </strong>}
-          {block.text}
+          <Rich text={block.text} />
         </p>
       );
   }

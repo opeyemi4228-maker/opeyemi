@@ -30,7 +30,7 @@ const sections = [
   {
     heading: "The newsletter",
     body: [
-      "Subscribing stores your email address and the date you joined, for the single purpose of sending Words on Marble, the twice-weekly note. Every issue carries a way to leave, and you can also ask to be removed by email at any time.",
+      "Subscribing stores your email address and the date you joined, for the single purpose of sending Words on Marble, the daily note. Every issue carries a way to leave, and you can also ask to be removed by email at any time.",
     ],
   },
   {

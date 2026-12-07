@@ -7,6 +7,7 @@
 
 import Hero from "@/components/home/Hero";
 import WhoIs from "@/components/home/WhoIs";
+import Principles from "@/components/home/Principles";
 import VenturesShowcase from "@/components/home/VenturesShowcase";
 import WordsOnMarbleFeature from "@/components/home/WordsOnMarbleFeature";
 import CTA from "@/components/home/CTA";
@@ -27,6 +28,7 @@ export default function HomePage() {
     <>
       <Hero />
       <WhoIs />
+      <Principles />
       <VenturesShowcase />
       <WordsOnMarbleFeature />
       <CTA

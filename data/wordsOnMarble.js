@@ -1,4 +1,4 @@
-// Words on Marble: Opeyemi's twice-weekly note, with videos and posts on
+// Words on Marble: Opeyemi's daily note, with videos and posts on
 // YouTube, Instagram, TikTok and LinkedIn.
 //
 // To finish setting it up:
@@ -18,23 +18,28 @@
 //   { type: "list", intro, items: [{ title, body? }] }  numbered points
 //   { type: "areas", intro, items: [{ title, body }] }  unnumbered pairs
 //   { type: "close", lines: [] }        the closing line, set large
+//   { type: "h", text }                 a subheading inside the note
+// `line` is the edition's one quotable sentence, in his words; the
+// homepage sets the latest ones as "Principles worth living by".
+// List items may carry `verse: { text, ref }`. In "p" and "lines" text,
+// **word** sets that word in bold. `subtitle` shows under the title.
 
 import { siteConfig } from "@/data/site";
 
 export const wordsOnMarble = {
   name: "Words on Marble",
   author: "Opeyemi T. Ojurongbe",
-  cadence: "Twice a week",
+  cadence: "Daily",
   tagline: "Words worth carving.",
   summary:
-    "A short note, twice a week, on excellence, faith, wisdom and work. Delivered by email and on WhatsApp, with videos and posts on YouTube, Instagram, TikTok and LinkedIn.",
+    "A daily principle from scripture for life, leadership and work, written to be read in a minute and kept for a lifetime. By email and on WhatsApp, with videos and posts on YouTube, Instagram, TikTok and LinkedIn.",
   why: "Marble is what people carve when they mean for words to last. Each note is written to that standard: brief enough to read in a minute, true enough to keep.",
 
   // The page's own explanation, in the questions a new reader asks.
   faq: [
     {
       q: "What is Words on Marble?",
-      a: "A short written note from Opeyemi T. Ojurongbe, published twice a week. Each edition takes one principle, grounds it in scripture, and turns it into something you can act on the same day.",
+      a: "A short note from Opeyemi T. Ojurongbe, published every day. Each edition names one principle, grounds it in scripture, and turns it into something you can act on that same day: how to start your morning, how to finish your week, how to give thanks before the battle is won.",
     },
     {
       q: "What is in each edition?",
@@ -42,11 +47,11 @@ export const wordsOnMarble = {
     },
     {
       q: "Who is it for?",
-      a: "Anyone building something: a career, a business, a family, a calling. Students, professionals and founders read it for the same reason, to start the day with one clear thought.",
+      a: "Anyone building something: a career, a business, a family, a calling. It is written to give you one clear, true thought to carry into the day.",
     },
     {
       q: "How do I receive it?",
-      a: "By email or on WhatsApp, twice a week. The same ideas are also spoken as short videos and shared as posts on YouTube, Instagram, TikTok and LinkedIn.",
+      a: "By email or on WhatsApp, every day. The same ideas are also shared as videos and posts on YouTube, Instagram, TikTok and LinkedIn.",
     },
     {
       q: "Why “marble”?",
@@ -59,7 +64,145 @@ export const wordsOnMarble = {
 
   editions: [
     {
+      slug: "the-jesus-principle",
+      line: "How you start your day decides who directs your day.",
+      date: "2026-12-07",
+      title: "The Jesus Principle",
+      subtitle: "How Jesus started His day.",
+      summary: "How Jesus started His day.",
+      body: [
+        {
+          type: "verse",
+          text: "And in the morning, rising up a great while before day, he went out, and departed into a solitary place, and there prayed.",
+          ref: "Mark 1:35",
+        },
+        {
+          type: "list",
+          items: [
+            { title: "He rose early", verse: { text: "...those that seek me early shall find me.", ref: "Proverbs 8:17" } },
+            { title: "He went alone", verse: { text: "And he withdrew himself into the wilderness, and prayed.", ref: "Luke 5:16" } },
+            { title: "He prayed", verse: { text: "...he wakeneth morning by morning, he wakeneth mine ear to hear...", ref: "Isaiah 50:4" } },
+            {
+              title: "He got His direction",
+              verse: { text: "The Son can do nothing of himself, but what he seeth the Father do...", ref: "John 5:19" },
+            },
+          ],
+        },
+        { type: "p", text: "The crowd wanted Him to stay. His morning with the Father told Him to move." },
+        { type: "verse", text: "Let us go into the next towns... for therefore came I forth.", ref: "Mark 1:38" },
+        {
+          type: "close",
+          lines: ["How you start your day decides who directs your day.", "This week, start your day like Jesus."],
+        },
+      ],
+    },
+    {
+      slug: "the-finishers-principle",
+      line: "The world doesn’t reward ideas started. It rewards work finished.",
+      date: "2026-12-04",
+      title: "The Finisher’s Principle",
+      subtitle: "Don’t just start well. Finish well.",
+      summary: "Don’t just start well. Finish well.",
+      body: [
+        {
+          type: "lines",
+          lines: ["It’s Friday. The week is ending.", "The question is not what you started. It’s what you FINISHED."],
+        },
+        { type: "p", text: "On the sixth day, God finished His work, and He reviewed it." },
+        { type: "verse", text: "And God saw every thing that he had made, and, behold, it was very good.", ref: "Genesis 1:31" },
+        { type: "p", text: "Then He rested." },
+        { type: "p", text: "On the day before the Sabbath, Jesus hung on the cross and said:" },
+        { type: "verse", text: "It is finished.", ref: "John 19:30" },
+        { type: "p", text: "Not “I tried.” Not “I started.” FINISHED." },
+        { type: "p", text: "Nehemiah faced mockery and threats, and he still finished." },
+        { type: "verse", text: "So the wall was finished... in fifty and two days.", ref: "Nehemiah 6:15" },
+        { type: "p", text: "Jesus warned about the man who only started:" },
+        { type: "verse", text: "This man began to build, and was not able to finish.", ref: "Luke 14:30" },
+        { type: "p", text: "The world doesn’t reward ideas started. It rewards work finished." },
+        {
+          type: "list",
+          intro: "Your Friday assignment:",
+          boldIntro: true,
+          items: [
+            { title: "Review", body: "Look back at your week like God did. What was good? What needs fixing?" },
+            {
+              title: "Close",
+              body: "Finish one open task before the weekend. Send the email. Make the call. Submit the proposal.",
+            },
+            { title: "Rest", body: "Then rest with a clear mind, ready for Monday." },
+          ],
+        },
+        { type: "verse", text: "Better is the end of a thing than the beginning thereof.", ref: "Ecclesiastes 7:8" },
+        { type: "close", lines: ["Finish this week strong."] },
+      ],
+    },
+    {
+      slug: "the-mystery-of-thanksgiving",
+      line: "Complaining shuts the door. Thanksgiving opens it.",
+      date: "2026-12-03",
+      title: "The Mystery of Thanksgiving",
+      subtitle: "The door to increase.",
+      summary: "The door to increase.",
+      body: [
+        { type: "verse", text: "O give thanks unto the LORD; for he is good: for his mercy endureth for ever.", ref: "Psalm 136:1" },
+        { type: "p", text: "Thanksgiving is not a reaction. It is a STRATEGY." },
+        { type: "h", text: "MOSES – Thanks AFTER the win" },
+        { type: "p", text: "Pharaoh’s army behind. The Red Sea in front. No way out." },
+        { type: "verse", text: "The LORD shall fight for you, and ye shall hold your peace.", ref: "Exodus 14:14" },
+        { type: "p", text: "The sea opened. Israel crossed. The enemy drowned." },
+        { type: "p", text: "Then Moses sang:" },
+        { type: "verse", text: "I will sing unto the LORD, for he hath triumphed gloriously...", ref: "Exodus 15:1" },
+        { type: "p", text: "He didn’t take the credit. He gave it to God, and the victory was sealed." },
+        { type: "h", text: "JEHOSHAPHAT – Thanks BEFORE the win" },
+        { type: "p", text: "Three armies came against Judah. He had no strength and no plan." },
+        { type: "verse", text: "...neither know we what to do: but our eyes are upon thee.", ref: "2 Chronicles 20:12" },
+        { type: "p", text: "God answered:" },
+        { type: "verse", text: "...the battle is not yours, but God’s.", ref: "2 Chronicles 20:15" },
+        { type: "p", text: "So he put singers in front of the army, not soldiers." },
+        {
+          type: "verse",
+          text: "And when they began to sing and to praise, the LORD set ambushments...",
+          ref: "2 Chronicles 20:22",
+        },
+        { type: "p", text: "The enemies destroyed each other. Judah didn’t fight." },
+        {
+          type: "verse",
+          text: "...they were three days in gathering of the spoil, it was so much.",
+          ref: "2 Chronicles 20:25",
+        },
+        { type: "p", text: "Thanksgiving didn’t just win the battle. It brought the INCREASE." },
+        { type: "h", text: "The principle of winning:" },
+        {
+          type: "lines",
+          lines: [
+            "Praise God BEFORE the battle, because you trust Him.",
+            "Thank God AFTER the battle, so you never forget who won it.",
+          ],
+        },
+        { type: "h", text: "It works everywhere:" },
+        {
+          type: "lines",
+          weight: "normal",
+          lines: [
+            "In your **business**, appreciated customers return.",
+            "In your **career**, a grateful heart gets trusted with more.",
+            "In your **family**, a “thank you” heals what a complaint breaks.",
+          ],
+        },
+        {
+          type: "verse",
+          text: "And out of them shall proceed thanksgiving... and I will multiply them, and they shall not be few.",
+          ref: "Jeremiah 30:19",
+        },
+        {
+          type: "close",
+          lines: ["Complaining shuts the door. Thanksgiving opens it.", "He is good. His mercy endureth for ever."],
+        },
+      ],
+    },
+    {
       slug: "change-and-the-benefit-of-a-new-season",
+      line: "Don’t fear change. The real fear is remaining the same when God is calling you to move.",
       date: "2026-11-30",
       title: "Change and the Benefit of a New Season",
       summary: "Change is not punishment, it is preparation.",
@@ -102,6 +245,7 @@ export const wordsOnMarble = {
     },
     {
       slug: "the-rest-principle",
+      line: "Rest is not stopping. Rest is trusting.",
       date: "2026-11-27",
       title: "The Rest Principle",
       summary: "Rest is not stopping. Rest is trusting: do your part, then trust God with the rest.",
@@ -121,6 +265,7 @@ export const wordsOnMarble = {
     },
     {
       slug: "the-zacchaeus-principle",
+      line: "When your platform is high enough, Heaven will stop for you.",
       date: "2026-11-26",
       title: "The Zacchaeus Principle",
       reading: "Luke 19:1–10",
@@ -150,6 +295,7 @@ export const wordsOnMarble = {
     },
     {
       slug: "competence-sets-you-apart",
+      line: "Be so good at what you do, you cannot be ignored; competence sets you apart.",
       date: "2026-11-25",
       title: "Competence Sets You Apart",
       summary: "Be so good at what you do, you cannot be ignored.",
@@ -178,6 +324,12 @@ export function editionDate(edition) {
 export function editionRefs(edition) {
   const refs = edition.body.filter((b) => b.type === "verse").map((b) => b.ref);
   return edition.reading ? [edition.reading, ...refs.filter((r) => !r.startsWith(edition.reading.split(":")[0]))] : refs;
+}
+
+// At most `max` references, then "+N more", for one-line summaries.
+export function editionRefsShort(edition, max = 3) {
+  const refs = editionRefs(edition);
+  return refs.length > max ? [...refs.slice(0, max), `+${refs.length - max} more`] : refs;
 }
 
 // Where "Join on WhatsApp" goes: the invite link once it is set, otherwise

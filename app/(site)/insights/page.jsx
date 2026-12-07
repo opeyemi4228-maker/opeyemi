@@ -36,7 +36,7 @@ export default function InsightsPage() {
           { label: "Essays", value: String(insights.length) },
           { label: "Subjects", value: categories.slice(0, 3).join(" · ") },
           { label: "Latest", value: formatDate(featured.date) },
-          { label: "Newsletter", value: "Words on Marble, twice weekly" },
+          { label: "Newsletter", value: "Words on Marble, daily" },
         ]}
       />
 

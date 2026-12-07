@@ -18,7 +18,7 @@ export default function WordsOnMarbleFeature() {
       <div aria-hidden="true" className="absolute top-1/3 -right-40 -z-10 size-160 rounded-full bg-gold/15 blur-[140px]" />
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16 lg:px-8">
         <div>
-          <SectionLabel index="03" tone="dark">
+          <SectionLabel index="04" tone="dark">
             What is Words on Marble?
           </SectionLabel>
           <SplitReveal className="mt-6 font-display text-[clamp(2.5rem,6vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.045em]">

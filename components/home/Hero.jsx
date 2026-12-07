@@ -42,7 +42,7 @@ const rail = [
     href: "/words-on-marble",
     role: "Author",
     name: wordsOnMarble.name,
-    line: `${wordsOnMarble.cadence}: newsletter, videos, posts.`,
+    line: "Daily: newsletter, videos, posts.",
     color: "var(--color-gold)",
   },
 ];

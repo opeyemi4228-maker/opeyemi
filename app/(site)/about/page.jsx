@@ -177,9 +177,11 @@ export default function AboutPage() {
                 across Nigeria and international markets.
               </p>
               <p>
-                Twice a week he writes <span className="font-semibold text-ink">Words on Marble</span>,
-                a short note on excellence, competence and wisdom, delivered by email and WhatsApp and
-                published as videos and posts on YouTube, Instagram, TikTok and LinkedIn.
+                Every day he writes <span className="font-semibold text-ink">Words on Marble</span>: one
+                principle from scripture, made practical for life, leadership and work, delivered by
+                email and WhatsApp and shared as videos and posts on YouTube, Instagram, TikTok and
+                LinkedIn. Its conviction is his own: be so good at what you do that you cannot be
+                ignored, start each day with God, and finish what you begin.
               </p>
             </div>
           </div>
