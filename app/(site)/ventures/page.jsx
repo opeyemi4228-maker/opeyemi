@@ -141,7 +141,7 @@ export default function VenturesPage() {
         title="The next chapter"
         accent="is under construction."
         body="Digitalisation projects, product builds and new ventures. If you are building something that has to last, start here."
-        primary={{ label: "Build with me", href: "/contact" }}
+        primary={{ label: "Build with Opeyemi", href: "/contact" }}
         secondary={{ label: "Read the story", href: "/about" }}
       />
     </>

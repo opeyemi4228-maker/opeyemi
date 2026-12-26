@@ -17,7 +17,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Speaker Kit",
   description:
-    "Bios, photography, speaking topics, and booking details for Opeyemi T. Ojurongbe, mining engineer, design engineer and finance engineer.",
+    "Bios, photography, speaking topics, and booking details for Opeyemi T. Ojurongbe: registered engineer, Founder and CEO of BitLayerX Technologies, and author of Words on Marble.",
   path: "/speaking",
 });
 
@@ -35,7 +35,7 @@ export default function SpeakingPage() {
     <>
       <PageHeader
         eyebrow="Speaker Kit"
-        title="Everything You Need to Book Me"
+        title="Everything You Need to Book Opeyemi"
         description="Bios, photographs, topics, and a direct email. Take what you need; no request necessary."
         facts={facts}
       />
@@ -132,7 +132,7 @@ export default function SpeakingPage() {
             index="03"
             eyebrow="Topics"
             tone="dark"
-            title="What I"
+            title="What he"
             accent="speak about."
           />
           <div className="grid gap-5 lg:grid-cols-3">
@@ -163,7 +163,7 @@ export default function SpeakingPage() {
       <section className="bg-paper py-16 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-16 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
           <div>
-            <SectionHeading index="04" eyebrow="Platforms" title="Where I" accent="have led." className="mb-10" />
+            <SectionHeading index="04" eyebrow="Platforms" title="Where he" accent="has led." className="mb-10" />
             <ol className="border-t border-hairline">
               {platforms.map((p) => (
                 <li key={p.org} className="grid grid-cols-[7rem_minmax(0,1fr)] gap-4 border-b border-hairline py-5">

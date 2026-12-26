@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
 // Every picture, its title, and its story.
 const gallery = [
   {
-    src: "/images/hero/hero-3.jpg",
+    src: "/images/portraits/hero-thinking.jpg",
     title: "What Lies Beneath",
     story:
       "The portrait that opens this site. A mining engineer learns early that the surface tells you little, the truth is in what lies beneath. Shot in profile, mid-thought, because that is where most of the work happens.",

@@ -37,8 +37,8 @@ const channels = [
   },
   {
     Icon: Landmark,
-    title: "Finance",
-    detail: "Finance engineering for organisations that need their money to be as well built as their systems.",
+    title: "Words on Marble",
+    detail: "A question for a future edition, a testimony, or a request to be added on WhatsApp.",
     action: { label: "Use the form", href: "#enquiry" },
   },
   {
@@ -55,7 +55,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title="Start a Conversation"
-        description="A product to launch. A partnership to explore. A team that needs a second opinion. The door is open, and a conversation costs nothing."
+        description="A product to launch, a partnership to explore, a talk to book, or a word for Words on Marble. Write directly; the door is open."
       />
 
       {/* ---- Direct line ---- */}
@@ -128,10 +128,10 @@ export default function ContactPage() {
             <div id="enquiry" className="scroll-mt-28 rounded-[28px] border border-hairline bg-paper p-7 shadow-[0_40px_80px_-50px_rgba(0,0,0,0.35)] sm:p-10 lg:p-12">
               <SectionLabel index="02">The enquiry</SectionLabel>
               <h2 className="mt-6 font-display text-[clamp(1.8rem,3vw,2.5rem)] leading-[1.05] font-extrabold tracking-[-0.035em] text-ink">
-                Tell me what we are building.
+                Tell Opeyemi what you are building.
               </h2>
               <p className="mt-3 mb-10 text-sm leading-relaxed text-slate">
-                A few lines is enough to start. Your message comes straight to me, and is used for
+                A few lines is enough to start. Your message goes straight to Opeyemi, and is used for
                 nothing else.{" "}
                 <Link href="/privacy" className="font-semibold text-ink underline underline-offset-4 hover:text-gold-ink">
                   How it is handled

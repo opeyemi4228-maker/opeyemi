@@ -19,12 +19,12 @@ export const metadata = pageMetadata({
   path: "/now",
 });
 
-const LAST_UPDATED = "July 2026";
+const LAST_UPDATED = "December 2026";
 
 const entries = [
   {
     heading: "Building",
-    body: "Leading BitLayerX Technologies as Founder and CEO. At BitLayerX the work is end to end: understanding how a business actually runs, designing the interface, building the system, and handing it over so it keeps working without me in the room.",
+    body: "Leading BitLayerX Technologies as Founder and CEO. At BitLayerX the work is end to end: understanding how a business actually runs, designing the interface, building the system, and handing it over so it keeps working without him in the room.",
   },
   {
     heading: "Practising",
@@ -32,7 +32,7 @@ const entries = [
   },
   {
     heading: "Writing",
-    body: "Essays on system design, innovation, leadership, and development. Currently working through what geotechnical discipline actually transfers to software, and what does not.",
+    body: "Words on Marble, every day: one principle from scripture, made practical for life, leadership and work, by email and on WhatsApp. Longer essays on system design and leadership sit on the Insights page.",
   },
   {
     heading: "Open to",
@@ -45,8 +45,8 @@ export default function NowPage() {
     <>
       <PageHeader
         eyebrow="Now"
-        title="What I Am Doing at the Moment"
-        description="A snapshot rather than a CV. Updated monthly, so you are reading something current."
+        title="What Opeyemi Is Doing Now"
+        description="A snapshot rather than a CV: what he is building, practising and writing at the moment."
         facts={[
           { label: "Last updated", value: LAST_UPDATED },
           { label: "Based", value: siteConfig.location },
@@ -78,7 +78,7 @@ export default function NowPage() {
       <CTA
         title="Overlap with"
         accent="your work?"
-        body="If any of that touches what you are building, I would like to hear about it."
+        body="If any of that touches what you are building, Opeyemi would like to hear about it."
         primary={{ label: "Start a conversation", href: "/contact" }}
         secondary={null}
       />

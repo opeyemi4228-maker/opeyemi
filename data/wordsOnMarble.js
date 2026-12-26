@@ -21,7 +21,8 @@
 //   { type: "h", text }                 a subheading inside the note
 // `line` is the edition's one quotable sentence, in his words; the
 // homepage sets the latest ones as "Principles worth living by".
-// List items may carry `verse: { text, ref }`. In "p" and "lines" text,
+// List items may carry `verse: { text, ref }`, or just `ref`; a "p" may
+// carry `ref` for a scripture cited without its words. In "p" and "lines" text,
 // **word** sets that word in bold. `subtitle` shows under the title.
 
 import { siteConfig } from "@/data/site";
@@ -63,6 +64,101 @@ export const wordsOnMarble = {
   platforms: ["youtube", "instagram", "tiktok", "linkedin"],
 
   editions: [
+    {
+      slug: "the-word-made-flesh-principle",
+      line: "The spiritual became physical. That is God’s pattern.",
+      date: "2026-12-15",
+      title: "The Word Made Flesh Principle",
+      subtitle: "Converting spiritual wealth into physical wealth.",
+      summary: "Converting spiritual wealth into physical wealth.",
+      body: [
+        { type: "verse", text: "And the Word was made flesh, and dwelt among us...", ref: "John 1:14" },
+        { type: "p", text: "The spiritual became physical. That is God’s pattern." },
+        { type: "p", text: "You are already rich in the spirit." },
+        {
+          type: "verse",
+          text: "...blessed us with all spiritual blessings in heavenly places in Christ.",
+          ref: "Ephesians 1:3",
+        },
+        { type: "p", text: "The conversion mechanism is REVELATION (LIGHT)." },
+        {
+          type: "verse",
+          text: "...the spirit of wisdom and revelation... The eyes of your understanding being enlightened...",
+          ref: "Ephesians 1:17–18",
+        },
+        {
+          type: "p",
+          text: "Peter had the same lake and the same net, but one Word changed everything.",
+        },
+        { type: "verse", text: "...at thy word I will let down the net...", ref: "Luke 5:5" },
+        { type: "p", text: "God gives you the POWER to get wealth.", ref: "Deuteronomy 8:18" },
+        {
+          type: "list",
+          intro: "How to convert:",
+          boldIntro: true,
+          items: [
+            { title: "Receive the Word", ref: "Psalm 119:130" },
+            { title: "Ask for revelation", ref: "Jeremiah 33:3" },
+            { title: "Act on it", ref: "James 1:22" },
+          ],
+        },
+        {
+          type: "close",
+          lines: ["Let the Word become flesh in your business, your career and your home."],
+        },
+      ],
+    },
+    {
+      slug: "the-nehemiah-principle",
+      line: "Not every invitation is an opportunity. Some distractions come dressed as meetings.",
+      date: "2026-12-14",
+      title: "The Nehemiah Principle",
+      subtitle: "Don’t come down from your wall.",
+      summary: "Don’t come down from your wall.",
+      body: [
+        {
+          type: "p",
+          text: "Nehemiah rebuilt the broken walls of Jerusalem. His enemies couldn’t stop the work, so they tried to stop the worker.",
+        },
+        { type: "p", text: "They invited him to a “meeting.” Four times." },
+        {
+          type: "verse",
+          text: "I am doing a great work, so that I cannot come down: why should the work cease, whilst I leave it, and come down to you?",
+          ref: "Nehemiah 6:3",
+        },
+        {
+          type: "list",
+          items: [
+            {
+              title: "He was moved by a problem",
+              verse: { text: "...I sat down and wept... and prayed before the God of heaven.", ref: "Nehemiah 1:4" },
+            },
+            {
+              title: "He asked for the assignment",
+              verse: { text: "...send me unto Judah... that I may build it.", ref: "Nehemiah 2:5" },
+            },
+            {
+              title: "He gave everyone a part",
+              verse: { text: "...for the people had a mind to work.", ref: "Nehemiah 4:6" },
+            },
+            {
+              title: "He refused distraction",
+              verse: {
+                text: "Yet they sent unto me four times after this sort; and I answered them after the same manner.",
+                ref: "Nehemiah 6:4",
+              },
+            },
+          ],
+        },
+        {
+          type: "lines",
+          lines: ["Not every invitation is an opportunity.", "Some distractions come dressed as meetings."],
+        },
+        { type: "p", text: "The result:" },
+        { type: "verse", text: "...they perceived that this work was wrought of our God.", ref: "Nehemiah 6:16" },
+        { type: "close", lines: ["This week, know your wall.", "Stay on it."] },
+      ],
+    },
     {
       slug: "the-jesus-principle",
       line: "How you start your day decides who directs your day.",
@@ -322,8 +418,24 @@ export function editionDate(edition) {
 
 // Every scripture reference in an edition, in order: "Luke 19:5 · 2 Chronicles 16:9".
 export function editionRefs(edition) {
-  const refs = edition.body.filter((b) => b.type === "verse").map((b) => b.ref);
+  const refs = edition.body.filter((b) => b.ref && (b.type === "verse" || b.type === "p")).map((b) => b.ref);
   return edition.reading ? [edition.reading, ...refs.filter((r) => !r.startsWith(edition.reading.split(":")[0]))] : refs;
+}
+
+// The whole edition as plain text, in reading order: for search and the feed.
+export function editionText(edition) {
+  const strip = (t = "") => t.replace(/\*\*/g, "");
+  const parts = [edition.title, edition.subtitle, edition.summary];
+  for (const b of edition.body) {
+    if (b.type === "verse") parts.push(`“${b.text}” (${b.ref})`);
+    else if (b.type === "lines" || b.type === "close") parts.push(...b.lines.map(strip));
+    else if (b.type === "list" || b.type === "areas") {
+      parts.push(b.intro);
+      for (const it of b.items)
+        parts.push([it.title, it.body, it.verse && `“${it.verse.text}” (${it.verse.ref})`, it.ref].filter(Boolean).join(": "));
+    } else parts.push([b.label, strip(b.text), b.ref && `(${b.ref})`].filter(Boolean).join(" "));
+  }
+  return parts.filter(Boolean).join("\n");
 }
 
 // At most `max` references, then "+N more", for one-line summaries.

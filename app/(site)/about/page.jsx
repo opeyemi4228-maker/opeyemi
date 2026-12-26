@@ -34,7 +34,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "About",
   description:
-    "The story of Opeyemi T. Ojurongbe: mining engineer, design engineer and finance engineer, from geotechnical fieldwork to leading BitLayerX Technologies.",
+    "The story of Opeyemi T. Ojurongbe: registered engineer, Founder and CEO of BitLayerX Technologies and author of Words on Marble, from geotechnical fieldwork to the boardroom.",
   path: "/about",
 });
 
@@ -152,9 +152,9 @@ export default function AboutPage() {
               <p>
                 <span className="font-semibold text-ink">Opeyemi Titus Ojurongbe</span> is a
                 registered mining engineer with the Nigerian Society of Engineers, a design
-                engineer, and a finance engineer: Founder and CEO of BitLayerX Technologies. His career runs on a single conviction: the disciplines that keep a mine
+                engineer: Founder and CEO of BitLayerX Technologies. His career runs on a single conviction: the disciplines that keep a mine
                 safe (measurement, standards, accountability) are the same disciplines that make
-                products people trust, money people can account for, and leadership people
+                products people trust and leadership people
                 believe in.
               </p>
               <p>
@@ -296,7 +296,7 @@ export default function AboutPage() {
           <SectionHeading
             index="05"
             eyebrow="Philosophy"
-            title="Three disciplines,"
+            title="Four convictions,"
             accent="one standard."
           />
           <div className="divide-y divide-hairline border-y border-hairline">

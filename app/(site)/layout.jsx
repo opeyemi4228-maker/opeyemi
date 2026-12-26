@@ -19,9 +19,9 @@ function structuredData() {
     "@id": `${SITE_URL}/#person`,
     name: siteConfig.name,
     url: SITE_URL,
-    image: `${SITE_URL}/images/hero/hero-3.jpg`,
+    image: `${SITE_URL}/images/portraits/hero-thinking.jpg`,
     email: `mailto:${siteConfig.email}`,
-    jobTitle: ["Mining Engineer", "Design Engineer", "Finance Engineer"],
+    jobTitle: ["Registered Mining Engineer", "Founder & CEO, BitLayerX Technologies", "Author, Words on Marble"],
     description: siteConfig.description,
     address: {
       "@type": "PostalAddress",

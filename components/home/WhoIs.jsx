@@ -29,8 +29,8 @@ const pillars = [
   {
     word: "Leader",
     proofs: [
-      "National Vice President, Nigerian Universities Engineering Students Association",
-      "Four national leadership mandates, 2021 to 2024",
+      "Former National Vice President, Nigerian Universities Engineering Students Association (2023)",
+      "Student leadership from 2021 to 2023, rising from Financial Secretary to National Vice President",
       "Writes Words on Marble daily: principles from scripture for life and work",
     ],
   },

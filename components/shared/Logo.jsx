@@ -48,7 +48,7 @@ export function LogoMark({ className, simple = false, title, ...rest }) {
 }
 
 /**
- * Mark + name. `subline` adds the three disciplines beneath the name.
+ * Mark + name. `subline` adds "Engineer · CEO · Leader" beneath the name.
  * On a dark surface pass `inverse` so the strata switch to the light gold.
  */
 export default function Logo({ className, markClassName, nameClassName, subline = false, inverse = false }) {
@@ -69,7 +69,7 @@ export default function Logo({ className, markClassName, nameClassName, subline 
               inverse ? "text-gold" : "text-gold-ink"
             )}
           >
-            Mining · Design · Finance
+            Engineer · CEO · Leader
           </span>
         )}
       </span>

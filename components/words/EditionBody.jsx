@@ -67,6 +67,11 @@ function Block({ block }) {
                   {item.body && (
                     <span className="mt-2 block text-[17px] leading-relaxed text-graphite">{item.body}</span>
                   )}
+                  {item.ref && (
+                    <span className="mt-1.5 block text-[10px] font-bold tracking-[0.2em] text-gold-ink uppercase">
+                      {item.ref}
+                    </span>
+                  )}
                   {item.verse && (
                     <span className="mt-3 block border-l-2 border-gold/60 pl-4">
                       <span className="block text-[16px] leading-relaxed font-medium text-graphite">
@@ -112,6 +117,9 @@ function Block({ block }) {
         <p className="my-6 text-[19px] leading-[1.8] text-graphite">
           {block.label && <strong className="font-bold text-ink">{block.label} </strong>}
           <Rich text={block.text} />
+          {block.ref && (
+            <span className="mt-2 block text-[11px] font-bold tracking-[0.2em] text-gold-ink uppercase">{block.ref}</span>
+          )}
         </p>
       );
   }

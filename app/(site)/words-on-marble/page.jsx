@@ -13,7 +13,7 @@ import PillLink from "@/components/ui/PillLink";
 import CTA from "@/components/home/CTA";
 import EditionBody from "@/components/words/EditionBody";
 import EditionList from "@/components/words/EditionList";
-import { wordsOnMarble, editionDate, editionRefsShort, whatsappHref } from "@/data/wordsOnMarble";
+import { wordsOnMarble, editionText, editionDate, editionRefsShort, whatsappHref } from "@/data/wordsOnMarble";
 import { siteConfig } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -140,7 +140,25 @@ export default function WordsOnMarblePage() {
         <section className="bg-paper py-16 sm:py-20 md:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeading index="03" eyebrow="The archive" title="Earlier" accent="editions." />
-            <EditionList editions={earlier} />
+            <EditionList
+              skip={1}
+              editions={wordsOnMarble.editions.map((e) => ({
+                slug: e.slug,
+                title: e.title,
+                summary: e.summary,
+                date: editionDate(e),
+                text: `${editionDate(e)}\n${editionText(e)}`.toLowerCase(),
+              }))}
+            />
+            <p className="mt-8 text-sm text-slate">
+              Prefer a feed reader?{" "}
+              <a
+                href="/words-on-marble/rss.xml"
+                className="font-semibold text-ink underline decoration-hairline underline-offset-4 hover:text-gold-ink hover:decoration-current"
+              >
+                Follow by RSS
+              </a>
+            </p>
           </div>
         </section>
       )}

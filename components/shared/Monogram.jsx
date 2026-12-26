@@ -46,7 +46,7 @@ export default function Monogram({ className = "", title = "Opeyemi T. Ojurongbe
         fontFamily="var(--font-montserrat), sans-serif"
       >
         <textPath href="#monogram-arc-bottom" startOffset="50%" textAnchor="middle">
-          MINING · DESIGN · FINANCE
+          ENGINEER · CEO · LEADER
         </textPath>
       </text>
 

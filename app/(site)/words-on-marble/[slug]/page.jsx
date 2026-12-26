@@ -9,8 +9,10 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import SplitReveal from "@/components/ui/SplitReveal";
 import Newsletter from "@/components/shared/Newsletter";
 import EditionBody from "@/components/words/EditionBody";
+import ShareEdition from "@/components/words/ShareEdition";
 import { wordsOnMarble, editionBySlug, editionDate, editionRefsShort } from "@/data/wordsOnMarble";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, jsonLd, SITE_URL } from "@/lib/seo";
+import { siteConfig } from "@/data/site";
 
 export const dynamicParams = false;
 
@@ -26,6 +28,10 @@ export async function generateMetadata({ params }) {
     title: `${edition.title} · Words on Marble`,
     description: edition.summary,
     path: `/words-on-marble/${edition.slug}`,
+    type: "article",
+    article: edition.date ? { publishedTime: edition.date, section: "Words on Marble" } : undefined,
+    // The edition's own card (./opengraph-image.jsx), which Next links itself.
+    image: false,
   });
 }
 
@@ -39,9 +45,24 @@ export default async function EditionPage({ params }) {
   const newer = all[i - 1];
   const older = all[i + 1];
   const meta = [editionDate(edition), ...editionRefsShort(edition)].filter(Boolean);
+  const url = `${SITE_URL}/words-on-marble/${edition.slug}`;
+  const structured = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: edition.title,
+    description: edition.summary,
+    ...(edition.date && { datePublished: edition.date, dateModified: edition.date }),
+    url,
+    mainEntityOfPage: url,
+    inLanguage: "en",
+    isPartOf: { "@type": "Blog", name: wordsOnMarble.name, url: `${SITE_URL}/words-on-marble` },
+    author: { "@type": "Person", name: siteConfig.name, url: SITE_URL },
+    publisher: { "@type": "Person", name: siteConfig.name, url: SITE_URL },
+  };
 
   return (
     <>
+      <script {...jsonLd(structured)} />
       <article className="bg-paper px-4 pt-28 pb-16 sm:px-6 md:pt-36 md:pb-20 lg:px-8 lg:pt-40">
         <div className="mx-auto max-w-2xl">
           <Link
@@ -65,6 +86,7 @@ export default async function EditionPage({ params }) {
           )}
           <div className="mt-12 border-t border-hairline pt-10">
             <EditionBody edition={edition} />
+            <ShareEdition url={url} title={edition.title} line={edition.line ?? edition.summary} />
           </div>
         </div>
       </article>

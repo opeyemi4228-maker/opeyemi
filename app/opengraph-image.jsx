@@ -8,18 +8,20 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/data/site";
 import { logoDataUrl } from "@/lib/logo-svg";
+import { ogFonts } from "@/lib/og-fonts";
+import { SITE_URL } from "@/lib/seo";
 
-export const alt = `${siteConfig.name}, mining engineer, design engineer and finance engineer`;
+export const alt = `${siteConfig.name}: engineer, CEO and leader`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpengraphImage() {
-  const portrait = await readFile(join(process.cwd(), "public/images/hero/hero-3.jpg"));
+  const portrait = await readFile(join(process.cwd(), "public/images/portraits/hero-thinking.jpg"));
   const portraitSrc = `data:image/jpeg;base64,${portrait.toString("base64")}`;
 
   return new ImageResponse(
     (
-      <div style={{ display: "flex", width: "100%", height: "100%", background: "#000" }}>
+      <div style={{ display: "flex", width: "100%", height: "100%", background: "#000", fontFamily: "Montserrat", fontWeight: 500 }}>
         <div
           style={{
             display: "flex",
@@ -32,15 +34,15 @@ export default async function OpengraphImage() {
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
             <img src={logoDataUrl()} width={64} height={64} alt="" />
             <div style={{ fontSize: 19, letterSpacing: 4, color: "#c9a24b", textTransform: "uppercase" }}>
-              Mining · Design · Finance Engineer
+              Engineer · CEO · Leader
             </div>
           </div>
 
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div
               style={{
-                fontSize: 84,
-                fontWeight: 700,
+                fontSize: 80,
+                fontWeight: 800,
                 lineHeight: 0.95,
                 letterSpacing: -1,
                 color: "#f7f7f5",
@@ -50,7 +52,9 @@ export default async function OpengraphImage() {
               }}
             >
               <span>Opeyemi T.</span>
-              <span>Ojurongbe</span>
+              <span style={{ display: "flex" }}>
+                Ojurongbe<span style={{ color: "#c9a24b" }}>.</span>
+              </span>
             </div>
             <div
               style={{
@@ -60,15 +64,14 @@ export default async function OpengraphImage() {
                 fontSize: 26,
                 lineHeight: 1.35,
                 color: "#d4d4d8",
-                fontStyle: "italic",
               }}
             >
-              Everything worth building begins with understanding what lies beneath.
+              Registered engineer. Founder and CEO of BitLayerX Technologies. Author of Words on Marble.
             </div>
           </div>
 
           <div style={{ display: "flex", fontSize: 16, letterSpacing: 2, color: "#a1a1aa", textTransform: "uppercase" }}>
-            Founder & CEO, BitLayerX Technologies · Words on Marble
+            {SITE_URL.replace(/^https?:\/\//, "")}
           </div>
         </div>
 
@@ -84,6 +87,6 @@ export default async function OpengraphImage() {
         </div>
       </div>
     ),
-    size
+    { ...size, fonts: await ogFonts() }
   );
 }

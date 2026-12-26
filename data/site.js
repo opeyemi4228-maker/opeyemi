@@ -7,8 +7,8 @@ export const siteConfig = {
   shortName: "OTO",
   wordmark: "Opeyemi T. Ojurongbe",
 
-  // The three disciplines, in the order the career happened. Hero eyebrow.
-  tagline: "Mining Engineer · Design Engineer · Finance Engineer",
+  // Who he is, in three words. The hero eyebrow and the share card.
+  tagline: "Engineer · CEO · Leader",
 
   // What he leads. `roles` feeds lists; `role` reads as one line.
   roles: [
@@ -20,7 +20,7 @@ export const siteConfig = {
   // The one-line answer to "Who is Opeyemi?".
   who: "An engineer, a CEO and a leader.",
 
-  // The thread that makes three disciplines one discipline.
+  // The thread that runs through the engineering, the company and the writing.
   creed:
     "Whether it is rock, code, or people, everything worth building begins with understanding what lies beneath.",
 
@@ -29,9 +29,9 @@ export const siteConfig = {
     "I design and build the products and systems organisations run on. Previously underground; now mostly on screens. The discipline is the same.",
 
   // SEO: a topic searcher should find this, not just someone typing the name.
-  title: "Opeyemi T. Ojurongbe | Mining, Design & Finance Engineer",
+  title: "Opeyemi T. Ojurongbe | Engineer, CEO & Leader",
   description:
-    "Mining engineer, design engineer and finance engineer. Founder and CEO of BitLayerX Technologies. He builds the products, systems and brands organisations run on.",
+    "Opeyemi T. Ojurongbe is a registered engineer, the Founder and CEO of BitLayerX Technologies, and the author of Words on Marble, a daily principle from scripture for life, leadership and work.",
 
   email: "thisisopeyemi24@gmail.com",
   location: "Abuja, Nigeria",
