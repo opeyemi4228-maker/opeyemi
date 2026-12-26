@@ -65,7 +65,7 @@ export default function Principles() {
                 <ScrollReveal delay={0.06 * (i + 1)} className="h-full">
                   <Link
                     href={`/words-on-marble/${e.slug}`}
-                    className="group flex h-full flex-col justify-between rounded-3xl border border-hairline bg-paper p-6 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-gold/60 sm:p-7"
+                    className="group flex h-full flex-col justify-between rounded-3xl border border-hairline bg-paper p-6 transition-colors duration-300 hover:border-gold/60 sm:p-7"
                   >
                     <span className="block font-display text-[19px] leading-snug font-extrabold tracking-[-0.02em] text-ink">
                       &ldquo;{e.line}&rdquo;

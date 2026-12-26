@@ -56,10 +56,12 @@ export default function Hero() {
       className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink text-porcelain lg:h-[100svh] lg:min-h-[640px]"
     >
       {/* ---- The photograph ---- */}
-      {/* Phones and tablets: the photograph is the top of the screen and fades
-          into black, and the type starts below the face, never across it.
+      {/* Phones and tablets: the photograph starts just under the header (so
+          the face is never behind it), fills the upper part of the screen and
+          fades into black; the type sits on the black below the face. The
+          whole hero, rail included, fits one screen.
           Desktop: it holds the right 60% of the frame beside the type. */}
-      <div className="relative -z-10 h-[58svh] min-h-[340px] w-full shrink-0 sm:h-[62svh] lg:absolute lg:inset-y-0 lg:right-0 lg:left-auto lg:h-auto lg:w-[60%]">
+      <div className="absolute inset-x-0 top-16 -z-10 h-[56%] sm:h-[60%] md:top-20 lg:inset-y-0 lg:top-0 lg:right-0 lg:left-auto lg:h-auto lg:w-[60%]">
         <Image
           src="/images/portraits/hero-thinking.jpg"
           alt={`${siteConfig.name}, engineer, CEO and leader`}
@@ -67,20 +69,22 @@ export default function Hero() {
           priority
           quality={90}
           sizes="(min-width: 1024px) 60vw, 100vw"
-          className="animate-[hero-photo_1.8s_cubic-bezier(0.22,1,0.36,1)_both] object-cover object-[60%_20%] grayscale contrast-[1.05] lg:object-[50%_12%]"
+          className="animate-[hero-photo_1.8s_cubic-bezier(0.22,1,0.36,1)_both] object-cover object-[62%_8%] grayscale contrast-[1.05] sm:object-[60%_10%] lg:object-[50%_12%]"
           style={after(0)}
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-ink/40 lg:bg-gradient-to-r lg:from-ink lg:via-ink/50 lg:to-ink/0"
+          className="absolute inset-0 bg-[linear-gradient(to_bottom,var(--color-ink)_0%,transparent_14%,transparent_50%,var(--color-ink)_100%)] lg:bg-gradient-to-r lg:from-ink lg:via-ink/50 lg:to-ink/0"
         />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink to-transparent lg:h-1/2" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 hidden h-1/2 bg-gradient-to-t from-ink to-transparent lg:block" />
       </div>
       {/* Gold light, low on the left, behind the type. */}
       <div aria-hidden="true" className="absolute -bottom-48 -left-40 -z-10 size-160 rounded-full bg-gold/15 blur-[140px]" />
 
       {/* ---- The answer ---- */}
-      <div className="relative mx-auto -mt-20 flex w-full max-w-7xl flex-1 items-end px-4 pb-8 sm:-mt-24 sm:px-6 sm:pb-10 lg:mt-0 lg:items-center lg:px-8 lg:pt-24 lg:pb-8">
+      {/* Phones: the type is held to the bottom of the screen, never higher
+          than 40% down, so it cannot climb over the face on a short phone. */}
+      <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-end px-4 pt-[40svh] pb-6 sm:px-6 sm:pb-9 lg:items-center lg:px-8 lg:pt-24 lg:pb-8">
         <div className="w-full">
           <div className="flex animate-fade-up items-center gap-3" style={after(0.05)}>
             <span aria-hidden="true" className="h-px w-10 bg-gold" />
@@ -98,7 +102,7 @@ export default function Hero() {
             // the name gives way before the rail is pushed off the bottom.
             // Phones: sized so "OJURONGBE." (with its stop) spans the measure
             // with room to spare: ~6.6em wide at this tracking.
-            className="mt-4 font-display text-[clamp(2.2rem,13.4vw,4.5rem)] leading-[0.86] font-black tracking-[-0.05em] uppercase sm:mt-5 lg:text-[clamp(3rem,min(10.5vw,14.5svh),8.25rem)]"
+            className="mt-3 font-display text-[clamp(2.1rem,min(13.4vw,6.6svh),4.5rem)] sm:text-[clamp(2.2rem,min(11vw,7.5svh),5.5rem)] leading-[0.86] font-black tracking-[-0.05em] uppercase sm:mt-5 lg:text-[clamp(3rem,min(10.5vw,14.5svh),8.25rem)]"
           >
             Opeyemi T.
             <br />
@@ -107,7 +111,7 @@ export default function Hero() {
           </SplitReveal>
 
           <p
-            className="mt-5 max-w-2xl animate-fade-up text-base leading-relaxed text-porcelain/75 sm:mt-6 sm:text-lg lg:text-xl"
+            className="mt-4 max-w-2xl animate-fade-up text-[15px] leading-relaxed text-porcelain/75 sm:mt-6 sm:text-lg lg:text-xl"
             style={after(0.45)}
           >
             Registered engineer. Founder and CEO of BitLayerX Technologies.
@@ -115,7 +119,7 @@ export default function Hero() {
           </p>
 
           <div
-            className="mt-7 flex animate-fade-up flex-wrap items-center gap-x-6 gap-y-4 sm:mt-8"
+            className="mt-6 flex animate-fade-up flex-wrap items-center gap-x-6 gap-y-3.5 sm:mt-8"
             style={after(0.6)}
           >
             <PillLink href="/about" tone="gold" className="lg:h-14 lg:pr-2 lg:pl-7 lg:text-[15px]">
@@ -144,7 +148,7 @@ export default function Hero() {
               key={item.href}
               className={i > 0 ? "border-l border-porcelain/10" : undefined}
             >
-              <Link href={item.href} className="group relative block h-full px-3 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6">
+              <Link href={item.href} className="group relative block h-full px-2.5 py-3.5 min-[400px]:px-3 sm:px-6 sm:py-5 lg:px-8 lg:py-6">
                 <span
                   aria-hidden="true"
                   className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100"
@@ -159,13 +163,13 @@ export default function Hero() {
                     className="hidden size-4 shrink-0 text-porcelain/40 sm:block transition-[transform,color] duration-300 group-hover:rotate-45 group-hover:text-gold"
                   />
                 </span>
-                <span className="mt-2 flex items-center gap-2 sm:gap-2.5">
+                <span className="mt-1.5 flex items-start gap-1.5 sm:mt-2 sm:items-center sm:gap-2.5">
                   {item.org?.logo ? (
-                    <OrgMark org={item.org} className="size-6" />
+                    <OrgMark org={item.org} className="size-5 shrink-0 sm:size-6" />
                   ) : (
-                    <span aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ background: item.color }} />
+                    <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full sm:mt-0" style={{ background: item.color }} />
                   )}
-                  <span className="font-display text-[15px] leading-tight font-extrabold tracking-[-0.02em] sm:text-xl">
+                  <span className="font-display text-sm leading-tight font-extrabold tracking-[-0.02em] min-[400px]:text-[15px] sm:text-xl">
                     {item.name}
                   </span>
                 </span>

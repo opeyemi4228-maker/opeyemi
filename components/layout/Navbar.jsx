@@ -17,7 +17,8 @@
 //
 // The current page carries a gold underline flush with the bar's base, and
 // a gold reading-progress line runs along the bottom edge as the page is
-// read. Below 1024px the links fold into a full-screen black menu.
+// read. Below 1280px the links fold into a full-screen black menu, so the
+// name and the links never crowd each other on a laptop or tablet.
 
 import React from "react";
 import Link from "next/link";
@@ -125,7 +126,7 @@ export default function Navbar() {
   }, [open]);
 
   React.useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
+    const mq = window.matchMedia("(min-width: 1280px)");
     const onChange = (e) => e.matches && setOpen(false);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
@@ -163,7 +164,7 @@ export default function Navbar() {
     >
       <nav
         aria-label="Primary"
-        className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto] items-center gap-6 px-4 sm:px-6 md:h-20 lg:grid-cols-[1fr_auto_1fr] lg:px-8"
+        className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-4 sm:px-6 md:h-20 lg:px-8 xl:grid-cols-[1fr_auto_1fr] xl:gap-6"
       >
         <Link
           href="/"
@@ -182,7 +183,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <ul className="hidden h-full items-stretch lg:flex">
+        <ul className="hidden h-full items-stretch xl:flex">
           {desktopLinks.map((link) => {
             const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
             return (
@@ -191,7 +192,7 @@ export default function Navbar() {
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "group flex h-full items-center px-3.5 text-[15px] font-semibold whitespace-nowrap transition-colors duration-200 xl:px-5 xl:text-base",
+                    "group flex h-full items-center px-4 text-[15px] font-semibold whitespace-nowrap transition-colors duration-200 2xl:px-5 2xl:text-base",
                     dark
                       ? active
                         ? "text-porcelain"
@@ -205,7 +206,7 @@ export default function Navbar() {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "absolute inset-x-3.5 -bottom-px h-0.5 origin-center transition-transform duration-300 xl:inset-x-5",
+                      "absolute inset-x-4 -bottom-px h-0.5 origin-center transition-transform duration-300 2xl:inset-x-5",
                       dark ? "bg-gold" : "bg-gold-ink",
                       active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                     )}
@@ -220,7 +221,7 @@ export default function Navbar() {
           <PillLink
             href="/contact"
             tone={dark ? "light" : "dark"}
-            className="hidden h-11 lg:inline-flex"
+            className="hidden h-11 xl:inline-flex"
           >
             Get in touch
           </PillLink>
@@ -232,18 +233,18 @@ export default function Navbar() {
             aria-controls="site-menu"
             aria-label={open ? "Close menu" : "Open menu"}
             className={cn(
-              "flex h-11 items-center gap-3 rounded-full p-1.5 text-[15px] font-semibold transition-colors min-[400px]:pl-5 lg:hidden",
+              "flex size-11 shrink-0 items-center justify-center rounded-full text-[15px] font-semibold transition-colors duration-300 sm:w-auto sm:gap-3 sm:pr-1.5 sm:pl-5 xl:hidden",
               dark ? "bg-porcelain text-ink" : "bg-ink text-paper"
             )}
           >
-            <span className="sr-only min-[400px]:not-sr-only">{open ? "Close" : "Menu"}</span>
+            <span aria-hidden="true" className="hidden sm:inline">{open ? "Close" : "Menu"}</span>
             <span
               className={cn(
                 "grid size-8 place-items-center rounded-full",
-                dark ? "bg-ink text-porcelain" : "bg-paper text-ink"
+                dark ? "sm:bg-ink sm:text-porcelain" : "sm:bg-paper sm:text-ink"
               )}
             >
-              <MenuToggleIcon open={open} className="size-4" duration={300} />
+              <MenuToggleIcon open={open} className="size-5 sm:size-4" duration={300} />
             </span>
           </button>
         </div>
@@ -306,9 +307,9 @@ function SiteMenu({ open, pathname, onClose }) {
           animate={{ clipPath: "inset(0 0 0% 0)" }}
           exit={{ clipPath: "inset(0 0 100% 0)" }}
           transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-ink text-porcelain lg:hidden"
+          className="fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-ink text-porcelain xl:hidden"
         >
-          <div className="mx-auto flex min-h-full max-w-7xl flex-col gap-12 px-4 pt-28 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:px-6 md:pt-32">
+          <div className="mx-auto flex min-h-full max-w-7xl flex-col gap-10 px-4 pt-24 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:px-6 md:pt-32 lg:px-8">
             <ul className="border-t border-porcelain/10">
               {navLinks.map((link, i) => {
                 const active = pathname === link.href || pathname.startsWith(`${link.href}/`);

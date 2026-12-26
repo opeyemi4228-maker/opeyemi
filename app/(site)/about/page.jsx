@@ -201,7 +201,7 @@ export default function AboutPage() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {credentials.map((item, i) => (
               <ScrollReveal key={item.title} delay={i * 0.08} className="h-full">
-                <article className="group flex h-full flex-col rounded-3xl border border-hairline bg-paper p-7 transition-[box-shadow,transform] duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.3)]">
+                <article className="group flex h-full flex-col rounded-3xl border border-hairline bg-paper p-7 transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.3)]">
                   <p className="numeric font-display text-6xl leading-none font-extralight tracking-tighter text-gold-ink">
                     {String(i + 1).padStart(2, "0")}
                   </p>

@@ -7,23 +7,16 @@
 //
 // Renders a Next <Link> for internal paths and a plain <a> for anything
 // else (mailto:, tel:, external), so call sites never have to choose.
-// It leans toward the pointer on hover: the motion is on the pill itself,
-// so every layout class a caller passes (spacing, alignment, full width)
-// keeps working. Mouse only, never under reduced motion, and never on a
-// full-width pill, where leaning a block that spans the screen reads as a
-// glitch rather than a gesture.
+// It stays exactly where it is laid out: hover changes colour and turns
+// the arrow, nothing more. The page never moves with the pointer.
 
 import Link from "next/link";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-const MotionLink = motion.create(Link);
 
 // Icons are chosen by name, not passed as components: this is a client
 // component, and a server page cannot hand a function across that boundary.
 const icons = { arrow: ArrowUpRight, back: ArrowLeft };
-const SPRING = { stiffness: 220, damping: 18, mass: 0.6 };
 
 const tones = {
   // Ink on paper: the default primary.
@@ -65,31 +58,11 @@ export default function PillLink({
   const t = tones[tone] ?? tones.dark;
   const Icon = icons[icon] ?? ArrowUpRight;
   const internal = typeof href === "string" && href.startsWith("/");
-  const Comp = internal ? MotionLink : motion.a;
-  const reduce = useReducedMotion();
-  const block = /(^|\s)w-full(\s|$)/.test(className ?? "");
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, SPRING);
-  const sy = useSpring(y, SPRING);
-
-  const onPointerMove = (e) => {
-    if (reduce || block || e.pointerType !== "mouse") return;
-    const r = e.currentTarget.getBoundingClientRect();
-    x.set((e.clientX - (r.left + r.width / 2)) * 0.22);
-    y.set((e.clientY - (r.top + r.height / 2)) * 0.3);
-  };
-  const onPointerLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
+  const Comp = internal ? Link : "a";
 
   return (
     <Comp
       href={href}
-      style={{ x: sx, y: sy }}
-      onPointerMove={onPointerMove}
-      onPointerLeave={onPointerLeave}
       className={cn(
         "group inline-flex items-center justify-between gap-4 rounded-full font-semibold transition-colors duration-300",
         size === "lg" ? "h-14 pr-2 pl-7 text-[15px]" : "h-12 pr-1.5 pl-6 text-sm",
