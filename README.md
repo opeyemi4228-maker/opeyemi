@@ -82,6 +82,6 @@ scripts/create-admin.mjs
 
 ## SEO checklist after deploying
 
-1. Set `NEXT_PUBLIC_SITE_URL` to the real domain and redeploy.
+1. Set `NEXT_PUBLIC_SITE_URL` to `https://www.opeyemiojurongbe.com` and redeploy.
 2. Add the site in Google Search Console, set `GOOGLE_SITE_VERIFICATION`, and submit `/sitemap.xml`.
 3. Fill in real profile URLs in `data/site.js` → `socials`. They feed the footer and the search-engine knowledge panel.
