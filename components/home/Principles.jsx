@@ -1,4 +1,4 @@
-// 02 · Principles worth living by. Who Opeyemi is, in his own words: the
+// 02 · In his own words. Who Opeyemi is, in his own words: the
 // one quotable line from each of the latest Words on Marble editions, set
 // large, each a door to the edition it comes from. Nothing here is written
 // for him; every line is quoted from data/wordsOnMarble.js (`line`), so the
@@ -22,10 +22,10 @@ export default function Principles() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           index="02"
-          eyebrow="What he lives by"
-          title="Principles worth"
-          accent="living by."
-          intro="In his own words, from Words on Marble: the note he writes every day."
+          eyebrow="Words on Marble"
+          title="In his own"
+          accent="words."
+          intro="Each line comes from a longer reflection. Choose one to read the full piece."
         />
 
         <div className="grid gap-5 lg:grid-cols-2">

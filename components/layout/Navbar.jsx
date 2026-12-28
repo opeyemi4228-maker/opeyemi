@@ -176,7 +176,7 @@ export default function Navbar() {
             dark ? "text-porcelain" : "text-ink"
           )}
         >
-          <LogoMark className="size-9 shrink-0 transition-transform duration-700 group-hover:rotate-[360deg] md:size-10" />
+          <LogoMark className="size-9 shrink-0 md:size-10" />
           <span className="truncate font-display text-base font-extrabold tracking-[-0.01em] whitespace-nowrap md:text-lg">
             Opeyemi T.{" "}
             <span className={dark ? "text-gold" : "text-gold-ink"}>Ojurongbe</span>

@@ -1,10 +1,9 @@
-// Words on Marble: Opeyemi's daily note, with videos and posts on
-// YouTube, Instagram, TikTok and LinkedIn.
+// Words on Marble: Opeyemi's daily note, published Monday to Friday.
 //
 // To finish setting it up:
-//   - whatsapp: the WhatsApp channel or group invite link. While it is empty
-//     the "Join on WhatsApp" button opens an email asking to be added, so it
-//     still works.
+//   - whatsapp: the WhatsApp channel or group invite link. There is no group
+//     yet, so it is empty and no "Join on WhatsApp" button shows; paste a link
+//     here and the buttons appear.
 //   - Social links live in data/site.js (siteConfig.socials); every platform
 //     with a URL there shows up on the Words on Marble page automatically.
 //
@@ -21,26 +20,25 @@
 //   { type: "h", text }                 a subheading inside the note
 // `line` is the edition's one quotable sentence, in his words; the
 // homepage sets the latest ones as "Principles worth living by".
-// List items may carry `verse: { text, ref }`, or just `ref`; a "p" may
+// List items may carry `verse: { text, ref }`, or just `ref`, and `after`: a
+// sentence of his that follows the verse; a "p" may
 // carry `ref` for a scripture cited without its words. In "p" and "lines" text,
 // **word** sets that word in bold. `subtitle` shows under the title.
-
-import { siteConfig } from "@/data/site";
 
 export const wordsOnMarble = {
   name: "Words on Marble",
   author: "Opeyemi T. Ojurongbe",
-  cadence: "Daily",
+  cadence: "Monday to Friday",
   tagline: "Words worth carving.",
   summary:
-    "A daily principle from scripture for life, leadership and work, written to be read in a minute and kept for a lifetime. By email and on WhatsApp, with videos and posts on YouTube, Instagram, TikTok and LinkedIn.",
+    "A principle from scripture every weekday, for life, leadership and work, written to be read in a minute and kept for a lifetime.",
   why: "Marble is what people carve when they mean for words to last. Each note is written to that standard: brief enough to read in a minute, true enough to keep.",
 
   // The page's own explanation, in the questions a new reader asks.
   faq: [
     {
       q: "What is Words on Marble?",
-      a: "A short note from Opeyemi T. Ojurongbe, published every day. Each edition names one principle, grounds it in scripture, and turns it into something you can act on that same day: how to start your morning, how to finish your week, how to give thanks before the battle is won.",
+      a: "A short note from Opeyemi T. Ojurongbe, published daily from Monday to Friday. Each edition names one principle, grounds it in scripture, and turns it into something you can act on that same day: how to start your morning, how to finish your week, how to give thanks before the battle is won.",
     },
     {
       q: "What is in each edition?",
@@ -52,7 +50,7 @@ export const wordsOnMarble = {
     },
     {
       q: "How do I receive it?",
-      a: "By email or on WhatsApp, every day. The same ideas are also shared as videos and posts on YouTube, Instagram, TikTok and LinkedIn.",
+      a: "By email, Monday to Friday. Add your address at the bottom of this page. Every edition is also published here, free to read.",
     },
     {
       q: "Why “marble”?",
@@ -64,6 +62,67 @@ export const wordsOnMarble = {
   platforms: ["youtube", "instagram", "tiktok", "linkedin"],
 
   editions: [
+    {
+      slug: "the-ye-are-gods-principle",
+      line: "Know who you are, or you will live like who you are not.",
+      date: "2026-12-28",
+      title: "The “Ye Are Gods” Principle",
+      subtitle: "Your identity is your authority.",
+      summary: "Your identity is your authority.",
+      body: [
+        {
+          type: "verse",
+          text: "I have said, Ye are gods; and all of you are children of the most High.",
+          ref: "Psalm 82:6",
+        },
+        { type: "p", text: "God didn’t say “ye will be.” He said “ye ARE.”" },
+        { type: "p", text: "Jesus confirmed it:" },
+        {
+          type: "verse",
+          text: "...If he called them gods, unto whom the word of God came, and the scripture cannot be broken.",
+          ref: "John 10:35",
+        },
+        {
+          type: "p",
+          label: "Note:",
+          text: "“unto whom the word of God came.” The Word is what makes the difference.",
+        },
+        {
+          type: "list",
+          items: [
+            { title: "You were made to rule", verse: { text: "...let them have dominion...", ref: "Genesis 1:26" } },
+            {
+              title: "Rule the way God rules",
+              verse: {
+                text: "Defend the poor and fatherless: do justice to the afflicted and needy.",
+                ref: "Psalm 82:3",
+              },
+              after: "Authority is not for show. It is for solving problems.",
+            },
+            {
+              title: "Stay in the light",
+              verse: {
+                text: "They know not, neither will they understand; they walk on in darkness...",
+                ref: "Psalm 82:5",
+              },
+              after: "Ignorance takes people out of their position.",
+            },
+            {
+              title: "Don’t live below your identity",
+              verse: { text: "But ye shall die like men...", ref: "Psalm 82:7" },
+              after: "Those who forget who they are end up living like everyone else.",
+            },
+          ],
+        },
+        { type: "lines", lines: ["Know who you are, or you will live like who you are not."] },
+        {
+          type: "verse",
+          text: "For as many as are led by the Spirit of God, they are the sons of God.",
+          ref: "Romans 8:14",
+        },
+        { type: "close", lines: ["As 2026 ends, step into 2027 knowing who you are."] },
+      ],
+    },
     {
       slug: "the-word-made-flesh-principle",
       line: "The spiritual became physical. That is God’s pattern.",
@@ -432,23 +491,20 @@ export function editionText(edition) {
     else if (b.type === "list" || b.type === "areas") {
       parts.push(b.intro);
       for (const it of b.items)
-        parts.push([it.title, it.body, it.verse && `“${it.verse.text}” (${it.verse.ref})`, it.ref].filter(Boolean).join(": "));
+        parts.push([it.title, it.body, it.verse && `“${it.verse.text}” (${it.verse.ref})`, it.ref, it.after].filter(Boolean).join(": "));
     } else parts.push([b.label, strip(b.text), b.ref && `(${b.ref})`].filter(Boolean).join(" "));
   }
   return parts.filter(Boolean).join("\n");
+}
+
+// "1 minute read", at an unhurried 180 words a minute.
+export function editionReadTime(edition) {
+  const minutes = Math.max(1, Math.round(editionText(edition).split(/\s+/).length / 180));
+  return `${minutes} minute read`;
 }
 
 // At most `max` references, then "+N more", for one-line summaries.
 export function editionRefsShort(edition, max = 3) {
   const refs = editionRefs(edition);
   return refs.length > max ? [...refs.slice(0, max), `+${refs.length - max} more`] : refs;
-}
-
-// Where "Join on WhatsApp" goes: the invite link once it is set, otherwise
-// an email asking to be added, so the button always does something real.
-export function whatsappHref() {
-  return (
-    wordsOnMarble.whatsapp ||
-    `mailto:${siteConfig.email}?subject=${encodeURIComponent("Words on Marble on WhatsApp")}&body=${encodeURIComponent("Please add my number to Words on Marble on WhatsApp: ")}`
-  );
 }

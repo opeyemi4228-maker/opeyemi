@@ -1,29 +1,41 @@
-// Marble, drawn rather than photographed. Thin diagonal veins are laid down
-// as a pattern, then warped by fractal noise (a displacement map), the
-// standard way procedural marble is made. The result is generated in the
-// browser from a few hundred bytes of SVG: no image download, sharp at any
-// size. Used only by Words on Marble, where the name earns it.
+// Marble, drawn rather than photographed: a few broad, soft-edged veins with
+// a finer thread inside each, bent by fractal noise, over a faint cloud of
+// grey. Generated in the browser from a few hundred bytes of SVG: no image
+// download, sharp at any size. Used only by Words on Marble, where the name
+// earns it.
+
+// One vein: a soft grey body, and a thin darker thread near its middle.
+const vein = (y, body, tone, thread) =>
+  `<rect y='${y}' width='2400' height='${body}' fill='url(%23${tone})'/>` +
+  `<rect y='${y + body * 0.45}' width='2400' height='${thread}' fill='%23827c72' fill-opacity='0.55'/>`;
+
+const fade = (id, opacity) =>
+  `<linearGradient id='${id}' x1='0' x2='0' y1='0' y2='1'>` +
+  `<stop offset='0' stop-color='%23958f85' stop-opacity='0'/>` +
+  `<stop offset='0.45' stop-color='%23958f85' stop-opacity='${opacity}'/>` +
+  `<stop offset='1' stop-color='%23958f85' stop-opacity='0'/>` +
+  `</linearGradient>`;
 
 const svg = (seed) =>
-  `<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000' viewBox='0 0 1600 1000' preserveAspectRatio='xMidYMid slice'>` +
-  `<defs>` +
-  `<pattern id='p' width='1600' height='240' patternUnits='userSpaceOnUse' patternTransform='rotate(-24)'>` +
-  `<rect width='1600' height='240' fill='%23f6f4ef'/>` +
-  `<rect y='118' width='1600' height='1.8' fill='%238c8881'/>` +
-  `<rect y='54' width='1600' height='0.8' fill='%23b1ada5'/>` +
-  `<rect y='186' width='1600' height='0.6' fill='%23c2beb6'/>` +
-  `</pattern>` +
-  `<filter id='m' x='-10%' y='-10%' width='120%' height='120%'>` +
-  `<feTurbulence type='fractalNoise' baseFrequency='0.005' numOctaves='5' seed='${seed}' result='n'/>` +
-  `<feDisplacementMap in='SourceGraphic' in2='n' scale='230' xChannelSelector='R' yChannelSelector='G'/>` +
-  `<feGaussianBlur stdDeviation='0.55'/>` +
+  `<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'>` +
+  `<defs>${fade("a", 0.42)}${fade("b", 0.24)}` +
+  `<filter id='bend' x='-10%' y='-10%' width='120%' height='120%'>` +
+  `<feTurbulence type='fractalNoise' baseFrequency='0.0028 0.0045' numOctaves='4' seed='${seed}' result='n'/>` +
+  `<feDisplacementMap in='SourceGraphic' in2='n' scale='300' xChannelSelector='R' yChannelSelector='G'/>` +
+  `<feGaussianBlur stdDeviation='1.1'/>` +
   `</filter>` +
-  `</defs>` +
-  `<rect x='-100' y='-100' width='1800' height='1200' fill='url(%23p)' filter='url(%23m)'/>` +
-  `</svg>`;
+  `<filter id='cloud' x='0' y='0' width='100%' height='100%'>` +
+  `<feTurbulence type='fractalNoise' baseFrequency='0.0022 0.004' numOctaves='3' seed='${seed + 4}'/>` +
+  `<feColorMatrix values='0 0 0 0 0.56  0 0 0 0 0.54  0 0 0 0 0.5  0.9 0 0 0 -0.36'/>` +
+  `</filter></defs>` +
+  `<rect width='1600' height='900' fill='%23f7f5f1'/>` +
+  `<rect width='1600' height='900' filter='url(%23cloud)'/>` +
+  `<g filter='url(%23bend)'><g transform='rotate(-27 800 450) translate(-400 0)'>` +
+  `${vein(-140, 90, "a", 1.6)}${vein(130, 50, "b", 0.9)}${vein(400, 120, "a", 2)}${vein(640, 44, "b", 0.8)}${vein(860, 100, "a", 1.6)}${vein(1080, 60, "b", 1)}` +
+  `</g></g></svg>`;
 
 export const marbleStyle = (seed = 11) => ({
-  backgroundColor: "#f6f4ef",
+  backgroundColor: "#f7f5f1",
   backgroundImage: `url("data:image/svg+xml;utf8,${svg(seed)}")`,
   backgroundSize: "cover",
   backgroundPosition: "center",

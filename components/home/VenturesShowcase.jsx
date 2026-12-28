@@ -91,14 +91,14 @@ export function OrgFeature({ org }) {
               <span className="grid size-11 place-items-center rounded-full bg-white text-ink transition-transform duration-500 group-hover:rotate-45">
                 <ArrowUpRight aria-hidden="true" className="size-4" style={{ color: org.brand.color }} />
               </span>
-              Discover {org.short}
+              About {org.short}
             </span>
           </span>
         </span>
 
         {/* ---- What it does ---- */}
         <span className="mt-12 block lg:mt-0">
-          <span className="block text-[11px] font-bold tracking-[0.24em] uppercase opacity-75">What it does</span>
+          <span className="block text-[11px] font-bold tracking-[0.24em] uppercase opacity-75">How we work</span>
           <span className="mt-5 block">
             {org.offers.map((o, i) => (
               <span
@@ -137,9 +137,14 @@ export default function VenturesShowcase() {
   return (
     <section className="bg-paper py-16 sm:py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading index="03" eyebrow="What he leads" title="What is" accent={`${org.short}?`} />
+        <SectionHeading index="02" eyebrow="BitLayerX Technologies" title="What we" accent="build." />
         <ScrollReveal>
           <OrgFeature org={org} />
+          {org.url && (
+            <a href={org.url} className="mt-6 inline-flex items-center gap-2 border-b border-gold pb-1 text-sm font-bold text-ink hover:text-gold-ink">
+              Visit BitLayerX Technologies <span aria-hidden="true">↗</span>
+            </a>
+          )}
         </ScrollReveal>
       </div>
     </section>

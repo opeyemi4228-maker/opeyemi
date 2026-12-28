@@ -1,9 +1,8 @@
-// Public site chrome: skip link, welcome splash, header, footer, and the
+// Public site chrome: skip link, header, footer, and the
 // structured data that tells search engines who this site is about.
 
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import WelcomeSplash from "@/components/shared/WelcomeSplash";
 import { siteConfig } from "@/data/site";
 import { SITE_URL, jsonLd } from "@/lib/seo";
 
@@ -21,7 +20,7 @@ function structuredData() {
     url: SITE_URL,
     image: `${SITE_URL}/images/portraits/hero-thinking.jpg`,
     email: `mailto:${siteConfig.email}`,
-    jobTitle: ["Registered Mining Engineer", "Founder & CEO, BitLayerX Technologies", "Author, Words on Marble"],
+    jobTitle: [siteConfig.role, "Registered Mining Engineer", "Author, Words on Marble"],
     description: siteConfig.description,
     address: {
       "@type": "PostalAddress",
@@ -85,7 +84,6 @@ export default function SiteLayout({ children }) {
       >
         Skip to content
       </a>
-      <WelcomeSplash />
       <Navbar />
       <main id="main">{children}</main>
       <Footer />

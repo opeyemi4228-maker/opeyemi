@@ -15,8 +15,11 @@ import { defineConfig } from "prisma/config";
 loadEnv({ path: ".env", quiet: true });
 loadEnv({ path: ".env.local", override: true, quiet: true });
 
+// The CLI (migrations, studio) prefers the direct connection when one is
+// given: Neon's pooler cannot hold the session lock a migration takes. The
+// running site never reads this file and keeps using the pooled DATABASE_URL.
 export default defineConfig({
   schema: "prisma/schema.prisma",
   migrations: { path: "prisma/migrations" },
-  datasource: { url: process.env.DATABASE_URL ?? "" },
+  datasource: { url: process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL || "" },
 });

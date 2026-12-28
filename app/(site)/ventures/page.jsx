@@ -27,11 +27,11 @@ export const metadata = pageMetadata({
 // narrative lives beside the data without bloating data/ventures.js.
 const stories = {
   "bitlayerx-technologies":
-    "This is what conviction looks like on a Monday morning. BitLayerX began with a simple observation: thousands of capable businesses run on paper, memory, and heroic effort. Every engagement starts the way a geotechnical survey does, studying how the business actually works before building what it stands on next.",
+    "Opeyemi leads the BitLayerX team across product strategy, design and systems engineering.",
   "r-zone-enterprises":
     "Between takes. Directing media strategy across borders means translating one global brand voice into local resonance, content production, campaigns, and partnerships that align Lagos and London without flattening either.",
   "engineering-practice":
-    "The discipline underneath everything else. Soil investigation, site characterisation, quality control: the unglamorous measurements that keep structures standing and people safe. The earth does not negotiate, so the practice is simple, measure first, certify honestly, build accordingly.",
+    "Mining engineering spans resource assessment, mine planning, extraction, safety and closure. Opeyemi’s field experience includes geological mapping, site investigation, quality control and support for quarry operations.",
   "leadership":
     "The khaki tells its own story. National service in uniform, after years of national mandates out of it, from keeping a students' federation's books to representing every engineering student in Nigeria.",
 };
@@ -44,10 +44,10 @@ export default function VenturesPage() {
     <>
       <PageHeader
         eyebrow="Ventures"
-        title="Building What Matters"
-        description="BitLayerX Technologies, and the engineering practice and leadership record underneath it."
+        title="BitLayerX and beyond"
+        description="Explore the company Opeyemi founded and the engineering, media and leadership experience he brings to it."
         facts={[
-          { label: "BitLayerX Technologies", value: "Founder & CEO" },
+          { label: "BitLayerX Technologies", value: "CEO & Founder" },
           { label: "Founded", value: "2025" },
           { label: "Words on Marble", value: "Author" },
           { label: "Practice", value: "Registered Mining Engineer" },
@@ -69,9 +69,9 @@ export default function VenturesPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             index="02"
-            eyebrow="Underneath"
-            title="The practice"
-            accent="and the record."
+            eyebrow="Background"
+            title="Experience"
+            accent="behind BitLayerX."
             intro="The engineering, media and leadership work that the company stands on."
           />
         </div>
@@ -138,9 +138,9 @@ export default function VenturesPage() {
       </section>
 
       <CTA
-        title="The next chapter"
-        accent="is under construction."
-        body="Digitalisation projects, product builds and new ventures. If you are building something that has to last, start here."
+        title="Have a project"
+        accent="in mind?"
+        body="Describe how your team works today and what you would like to change."
         primary={{ label: "Build with Opeyemi", href: "/contact" }}
         secondary={{ label: "Read the story", href: "/about" }}
       />

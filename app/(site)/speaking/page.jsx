@@ -17,13 +17,13 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Speaker Kit",
   description:
-    "Bios, photography, speaking topics, and booking details for Opeyemi T. Ojurongbe: registered engineer, Founder and CEO of BitLayerX Technologies, and author of Words on Marble.",
+    "Bios, photography, speaking topics, and booking details for Opeyemi T. Ojurongbe: CEO and Founder of BitLayerX Technologies, mining engineer, and author of Words on Marble.",
   path: "/speaking",
 });
 
 const facts = [
   { label: "Name", value: siteConfig.name },
-  { label: "Title", value: "Founder & CEO, BitLayerX Technologies" },
+  { label: "Title", value: "CEO & Founder, BitLayerX Technologies" },
   { label: "Credential", value: "Registered Mining Engineer (NSE)" },
   { label: "Based in", value: siteConfig.location },
 ];
@@ -35,8 +35,8 @@ export default function SpeakingPage() {
     <>
       <PageHeader
         eyebrow="Speaker Kit"
-        title="Everything You Need to Book Opeyemi"
-        description="Bios, photographs, topics, and a direct email. Take what you need; no request necessary."
+        title="Invite Opeyemi to speak"
+        description="Explore talk topics, choose a biography for your programme and download a portrait for your event."
         facts={facts}
       />
 
@@ -57,8 +57,8 @@ export default function SpeakingPage() {
           <SectionHeading
             index="01"
             eyebrow="Bios"
-            title="Three lengths,"
-            accent="ready to paste."
+            title="Speaker"
+            accent="biographies."
             intro="For programmes, introductions and websites. Copy with one click."
           />
           <div className="space-y-5">
@@ -69,12 +69,12 @@ export default function SpeakingPage() {
                     <div className="flex items-baseline gap-4">
                       <h3 className="font-display text-2xl font-extrabold tracking-[-0.03em] text-ink">{bio.length}</h3>
                       <span className="rounded-full bg-alabaster px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-gold-ink">
-                        {bio.words}
+                        {bio.text.trim().split(/\s+/).length} words
                       </span>
                     </div>
                     <CopyButton text={bio.text} label={`Copy ${bio.length.toLowerCase()}`} />
                   </div>
-                  <p className="mt-6 max-w-4xl leading-[1.85] text-graphite">{bio.text}</p>
+                  <p className="mt-6 max-w-3xl whitespace-pre-line leading-[1.85] text-graphite">{bio.text}</p>
                 </article>
               </ScrollReveal>
             ))}
@@ -88,8 +88,8 @@ export default function SpeakingPage() {
           <SectionHeading
             index="02"
             eyebrow="Photography"
-            title="Download and"
-            accent="use freely."
+            title="Event"
+            accent="portraits."
           />
           <div className="grid gap-5 sm:grid-cols-2">
             {photos.map((photo, i) => (
@@ -133,7 +133,7 @@ export default function SpeakingPage() {
             eyebrow="Topics"
             tone="dark"
             title="What he"
-            accent="speak about."
+            accent="speaks about."
           />
           <div className="grid gap-5 lg:grid-cols-3">
             {topics.map((topic, i) => (
@@ -195,8 +195,8 @@ export default function SpeakingPage() {
       </section>
 
       <CTA
-        title="Bring the standard"
-        accent="to your stage."
+        title="Invite Opeyemi"
+        accent="to your event."
         body="Conferences, campuses, boardrooms and panels. Write with the date, the audience and the brief."
         primary={{ label: "Book a talk", href: mail }}
         secondary={{ label: "Other enquiries", href: "/contact" }}

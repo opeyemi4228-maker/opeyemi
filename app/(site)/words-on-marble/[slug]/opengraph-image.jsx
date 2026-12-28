@@ -71,7 +71,7 @@ export default async function EditionImage({ params }) {
         </div>
 
         <div style={{ display: "flex", fontSize: 20, letterSpacing: 2, color: "#a1a1aa" }}>
-          By Opeyemi T. Ojurongbe · Daily
+          By Opeyemi T. Ojurongbe · Monday to Friday
         </div>
       </div>
     ),

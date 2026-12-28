@@ -13,28 +13,26 @@ export const navLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
-// Footer link columns. Each intent gets its own destination rather than
-// funnelling every visitor into the same enquiry form.
+// Footer link columns. Every destination appears once.
 export const footerColumns = [
   {
     heading: "Explore",
-    links: [...navLinks, { label: "Now", href: "/now" }],
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Insights", href: "/insights" },
+      { label: "Words on Marble", href: "/words-on-marble" },
+      { label: "Now", href: "/now" },
+      { label: "Contact", href: "/contact" },
+    ],
   },
   {
     heading: "Work",
     links: [
+      { label: "Ventures", href: "/ventures" },
       { label: "BitLayerX Technologies", href: "/ventures/bitlayerx" },
       { label: "Engineering Practice", href: "/ventures#practice" },
-      { label: "Speaker Kit", href: "/speaking" },
-    ],
-  },
-  {
-    heading: "Connect",
-    links: [
-      { label: "Get in Touch", href: "/contact" },
-      { label: "Book a Talk", href: "/speaking" },
+      { label: "Speaking", href: "/speaking" },
       { label: "Press & Media", href: "/media" },
-      { label: "Words on Marble", href: "/words-on-marble" },
     ],
   },
 ];

@@ -10,7 +10,7 @@ import SplitReveal from "@/components/ui/SplitReveal";
 import Newsletter from "@/components/shared/Newsletter";
 import EditionBody from "@/components/words/EditionBody";
 import ShareEdition from "@/components/words/ShareEdition";
-import { wordsOnMarble, editionBySlug, editionDate, editionRefsShort } from "@/data/wordsOnMarble";
+import { wordsOnMarble, editionBySlug, editionDate, editionReadTime } from "@/data/wordsOnMarble";
 import { pageMetadata, jsonLd, SITE_URL } from "@/lib/seo";
 import { siteConfig } from "@/data/site";
 
@@ -44,7 +44,7 @@ export default async function EditionPage({ params }) {
   const i = all.findIndex((e) => e.slug === slug);
   const newer = all[i - 1];
   const older = all[i + 1];
-  const meta = [editionDate(edition), ...editionRefsShort(edition)].filter(Boolean);
+  const meta = [editionDate(edition), editionReadTime(edition)].filter(Boolean);
   const url = `${SITE_URL}/words-on-marble/${edition.slug}`;
   const structured = {
     "@context": "https://schema.org",
@@ -67,22 +67,22 @@ export default async function EditionPage({ params }) {
         <div className="mx-auto max-w-2xl">
           <Link
             href="/words-on-marble"
-            className="group inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.22em] text-slate uppercase transition-colors hover:text-ink"
+            className="group inline-flex items-center gap-2 py-1 text-base font-semibold text-graphite transition-colors hover:text-ink"
           >
             <ArrowLeft aria-hidden="true" className="size-3.5 transition-transform group-hover:-translate-x-1" />
-            Words on Marble
+            All editions
           </Link>
-          <p className="mt-10 text-[11px] font-bold tracking-[0.2em] text-gold-ink uppercase">{meta.join(" · ")}</p>
+          <p className="mt-10 text-base font-semibold text-slate">{meta.join(" · ")}</p>
           <SplitReveal
             as="h1"
             immediate
             delay={0.1}
-            className="mt-5 font-display text-[clamp(2.5rem,7vw,4.75rem)] leading-[0.95] font-black tracking-[-0.05em] text-balance text-ink"
+            className="mt-5 font-display text-[clamp(2.5rem,7vw,4.75rem)] leading-[1] font-black tracking-[-0.035em] text-balance text-ink"
           >
             {edition.title}
           </SplitReveal>
           {edition.subtitle && (
-            <p className="mt-5 text-xl leading-snug font-semibold text-slate sm:text-2xl">{edition.subtitle}</p>
+            <p className="mt-5 text-xl leading-snug font-semibold text-graphite sm:text-2xl">{edition.subtitle}</p>
           )}
           <div className="mt-12 border-t border-hairline pt-10">
             <EditionBody edition={edition} />

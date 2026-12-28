@@ -5,11 +5,11 @@ export const ventures = [
   {
     slug: "bitlayerx-technologies",
     name: "BitLayerX Technologies",
-    role: "CEO",
+    role: "CEO & Founder",
     summary:
-      "A digital solutions enterprise accelerating business digitalisation across Nigeria and international markets. End to end product delivery, from UI/UX design and full stack development to deployment, brand strategy, and business process automation.",
+      "Opeyemi leads a team that defines product strategy, designs digital experiences and engineers business systems.",
     image: "/images/ventures/bitlayerx.jpg",
-    url: "",
+    url: "https://www.bitlayerx.com",
   },
   {
     slug: "r-zone-enterprises",

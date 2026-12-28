@@ -1,4 +1,4 @@
-// Hero: "Who is Opeyemi?", answered in the first screen.
+// Hero: "About Opeyemi", answered in the first screen.
 //
 // Cinematic and full-bleed: a black-and-white portrait runs edge to edge
 // and floor to ceiling (on desktop it holds the right of the frame so the
@@ -24,12 +24,6 @@ import OrgMark from "@/components/shared/OrgMark";
 const after = (s) => ({ animationDelay: `calc(var(--intro, 0s) + ${s}s)` });
 
 const rail = [
-  {
-    href: "/about",
-    role: "Registered",
-    name: "Mining Engineer",
-    color: "var(--color-porcelain)",
-  },
   ...organisations.map((o) => ({
     org: o,
     href: `/ventures/${o.slug}`,
@@ -39,10 +33,16 @@ const rail = [
     color: o.brand.color,
   })),
   {
+    href: "/about",
+    role: "Registered",
+    name: "Mining Engineer",
+    color: "var(--color-porcelain)",
+  },
+  {
     href: "/words-on-marble",
     role: "Author",
     name: wordsOnMarble.name,
-    line: "Daily: newsletter, videos, posts.",
+    line: "A short note, Monday to Friday.",
     color: "var(--color-gold)",
   },
 ];
@@ -53,7 +53,7 @@ export default function Hero() {
       data-nav-theme="dark"
       // Phones: at least a screen, growing to fit. Desktop and laptop: exactly
       // one screen, so the name, the answer and the rail are all in view.
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink text-porcelain lg:h-[100svh] lg:min-h-[640px]"
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink text-porcelain lg:min-h-[max(100svh,680px)]"
     >
       {/* ---- The photograph ---- */}
       {/* Phones and tablets: the photograph starts just under the header (so
@@ -61,10 +61,10 @@ export default function Hero() {
           fades into black; the type sits on the black below the face. The
           whole hero, rail included, fits one screen.
           Desktop: it holds the right 60% of the frame beside the type. */}
-      <div className="absolute inset-x-0 top-16 -z-10 h-[56%] sm:h-[60%] md:top-20 lg:inset-y-0 lg:top-0 lg:right-0 lg:left-auto lg:h-auto lg:w-[60%]">
+      <div className="absolute inset-x-0 top-16 -z-10 h-[min(56%,55svh)] sm:h-[60%] md:top-20 lg:inset-y-0 lg:top-0 lg:right-0 lg:left-auto lg:h-auto lg:w-[60%]">
         <Image
           src="/images/portraits/hero-thinking.jpg"
-          alt={`${siteConfig.name}, engineer, CEO and leader`}
+          alt={`${siteConfig.name}, CEO and Founder of BitLayerX Technologies`}
           fill
           priority
           quality={90}
@@ -74,7 +74,7 @@ export default function Hero() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(to_bottom,var(--color-ink)_0%,transparent_14%,transparent_50%,var(--color-ink)_100%)] lg:bg-gradient-to-r lg:from-ink lg:via-ink/50 lg:to-ink/0"
+          className="absolute inset-0 bg-[linear-gradient(to_bottom,var(--color-ink)_0%,transparent_14%,transparent_40%,rgba(0,0,0,0.82)_78%,var(--color-ink)_100%)] lg:bg-gradient-to-r lg:from-ink lg:via-ink/25 lg:to-ink/0"
         />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 hidden h-1/2 bg-gradient-to-t from-ink to-transparent lg:block" />
       </div>
@@ -84,12 +84,12 @@ export default function Hero() {
       {/* ---- The answer ---- */}
       {/* Phones: the type is held to the bottom of the screen, never higher
           than 40% down, so it cannot climb over the face on a short phone. */}
-      <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-end px-4 pt-[40svh] pb-6 sm:px-6 sm:pb-9 lg:items-center lg:px-8 lg:pt-24 lg:pb-8">
+      <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-end px-4 pt-[max(38svh,16rem)] pb-6 sm:px-6 sm:pb-9 lg:items-center lg:px-8 lg:pt-24 lg:pb-8">
         <div className="w-full">
           <div className="flex animate-fade-up items-center gap-3" style={after(0.05)}>
-            <span aria-hidden="true" className="h-px w-10 bg-gold" />
-            <p className="text-[11px] font-semibold tracking-[0.24em] text-gold uppercase sm:text-xs sm:tracking-[0.3em]">
-              Engineer · CEO · Leader
+            <span aria-hidden="true" className="h-px w-4 bg-gold sm:w-10" />
+            <p className="text-[11px] font-bold tracking-[0.22em] text-gold-soft uppercase sm:text-xs sm:text-gold sm:tracking-[0.3em]">
+              {siteConfig.tagline}
             </p>
           </div>
 
@@ -102,7 +102,7 @@ export default function Hero() {
             // the name gives way before the rail is pushed off the bottom.
             // Phones: sized so "OJURONGBE." (with its stop) spans the measure
             // with room to spare: ~6.6em wide at this tracking.
-            className="mt-3 font-display text-[clamp(2.1rem,min(13.4vw,6.6svh),4.5rem)] sm:text-[clamp(2.2rem,min(11vw,7.5svh),5.5rem)] leading-[0.86] font-black tracking-[-0.05em] uppercase sm:mt-5 lg:text-[clamp(3rem,min(10.5vw,14.5svh),8.25rem)]"
+            className="mt-3 font-display text-[clamp(2.1rem,min(13.4vw,6.6svh),4.5rem)] sm:text-[clamp(2.2rem,min(11vw,7.5svh),5.5rem)] leading-[0.95] font-black tracking-[-0.05em] uppercase sm:mt-5 lg:text-[clamp(3rem,min(8.2vw,12svh),7rem)]"
           >
             Opeyemi T.
             <br />
@@ -111,34 +111,33 @@ export default function Hero() {
           </SplitReveal>
 
           <p
-            className="mt-4 max-w-2xl animate-fade-up text-[15px] leading-relaxed text-porcelain/75 sm:mt-6 sm:text-lg lg:text-xl"
+            className="mt-4 max-w-[34rem] animate-fade-up text-[15px] leading-relaxed text-porcelain/85 sm:mt-6 sm:text-lg lg:text-xl"
             style={after(0.45)}
           >
-            Registered engineer. Founder and CEO of BitLayerX Technologies.
-            Author of Words on Marble.
+            {siteConfig.intro}
           </p>
 
           <div
-            className="mt-6 flex animate-fade-up flex-wrap items-center gap-x-6 gap-y-3.5 sm:mt-8"
+            className="mt-6 flex animate-fade-up flex-wrap items-center gap-x-5 gap-y-4 sm:mt-8"
             style={after(0.6)}
           >
             <PillLink href="/about" tone="gold" className="lg:h-14 lg:pr-2 lg:pl-7 lg:text-[15px]">
-              Who is Opeyemi?
+              My story
             </PillLink>
             <Link
-              href="/words-on-marble"
+              href="/insights"
               className="group inline-flex items-center gap-2 border-b border-porcelain/30 pb-1 text-sm font-semibold text-porcelain transition-colors hover:border-gold hover:text-gold lg:text-[15px]"
             >
-              Read Words on Marble
+              Read my essays
               <ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:rotate-45" />
             </Link>
           </div>
         </div>
       </div>
 
-      {/* ---- Engineer · CEO · Leader, each a door ---- */}
+      {/* ---- CEO & Founder, each a door ---- */}
       <nav
-        aria-label="Who Opeyemi is"
+        aria-label="Explore Opeyemi’s work"
         className="relative animate-fade-up border-t border-porcelain/10 bg-ink/50 backdrop-blur-md"
         style={after(0.75)}
       >
@@ -165,11 +164,11 @@ export default function Hero() {
                 </span>
                 <span className="mt-1.5 flex items-start gap-1.5 sm:mt-2 sm:items-center sm:gap-2.5">
                   {item.org?.logo ? (
-                    <OrgMark org={item.org} className="size-5 shrink-0 sm:size-6" />
+                    <OrgMark org={item.org} className="hidden size-5 shrink-0 sm:block sm:size-6" />
                   ) : (
-                    <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full sm:mt-0" style={{ background: item.color }} />
+                    <span aria-hidden="true" className="mt-1.5 hidden size-2 shrink-0 rounded-full sm:block sm:mt-0" style={{ background: item.color }} />
                   )}
-                  <span className="font-display text-sm leading-tight font-extrabold tracking-[-0.02em] min-[400px]:text-[15px] sm:text-xl">
+                  <span className="font-display min-w-0 text-[clamp(0.71rem,3.4vw,0.875rem)] leading-tight font-extrabold tracking-[-0.02em] min-[400px]:text-[15px] sm:text-xl">
                     {item.name}
                   </span>
                 </span>

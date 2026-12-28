@@ -34,7 +34,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "About",
   description:
-    "The story of Opeyemi T. Ojurongbe: registered engineer, Founder and CEO of BitLayerX Technologies and author of Words on Marble, from geotechnical fieldwork to the boardroom.",
+    "The story of Opeyemi T. Ojurongbe: CEO and Founder of BitLayerX Technologies, mining engineer and author of Words on Marble, from geotechnical fieldwork to the boardroom.",
   path: "/about",
 });
 
@@ -63,14 +63,14 @@ const pillars = [
   {
     title: "On Engineering",
     body: [
-      "Mining and geotechnical engineering taught me humility before the facts. The earth does not negotiate. It has properties, and whatever you build will obey them whether you measured them or not. So I measure. Soil investigation, site characterisation, quality control at federal institutions: the unglamorous work that keeps structures standing and people safe.",
-      "That discipline became my design philosophy. Study the ground before you trust what stands above it. Design backwards from consequences, not forwards from excitement. Write the standard down, and keep it when it is inconvenient. It works for rock, and it works just as well for code.",
+      "Mining engineering involves decisions that shape the entire life of a mine. Where is the deposit? How can it be extracted safely and economically? What happens to the land and the community when mining ends?",
+      "My own field experience includes geological mapping, site investigation and quality control. It taught me to ask whose safety depends on a decision and what evidence we need before we make it.",
     ],
   },
   {
     title: "On Building",
     body: [
-      "A founder, in my view, is a design engineer whose product is the company itself. BitLayerX Technologies exists because thousands of capable businesses still run on paper, memory, and heroic effort. Our mission is to give them systems that do not depend on anyone having a good day: digitalisation with engineering rigour, from human centred design to full stack delivery and automation.",
+      "At BitLayerX, I lead a team of strategists, designers and engineers. We start by studying how people work, then test ideas with prototypes before we build.",
       "I hold a quiet definition of entrepreneurship: dream boldly, build like an engineer. Vision sets the destination; discipline sets the pace. The market, like the earth, rewards those who respected it enough to measure first.",
     ],
   },
@@ -90,7 +90,7 @@ export default function AboutPage() {
         eyebrow="About"
         title="Who is Opeyemi"
         mark="?"
-        description="An engineer, a CEO and a leader. Registered mining engineer; Founder & CEO of BitLayerX Technologies; author of Words on Marble. A leader shaped by stewardship, and a builder shaped by the ground itself."
+        description="Opeyemi T. Ojurongbe is the CEO and Founder of BitLayerX Technologies. He trained as a mining engineer in Akure and writes Words on Marble."
         facts={[
           { label: "Credential", value: "Registered Engineer, NSE" },
           { label: "Education", value: "B.Eng. Mining, FUTA" },
@@ -150,19 +150,11 @@ export default function AboutPage() {
             </h2>
             <div className="mt-10 space-y-6 text-[17px] leading-[1.85] text-slate">
               <p>
-                <span className="font-semibold text-ink">Opeyemi Titus Ojurongbe</span> is a
-                registered mining engineer with the Nigerian Society of Engineers, a design
-                engineer: Founder and CEO of BitLayerX Technologies. His career runs on a single conviction: the disciplines that keep a mine
-                safe (measurement, standards, accountability) are the same disciplines that make
-                products people trust and leadership people
-                believe in.
+                <span className="font-semibold text-ink">Opeyemi Titus Ojurongbe</span> is the CEO and Founder of BitLayerX Technologies. A registered mining engineer, he now leads a team working across strategy, design and engineering.
               </p>
               <p>
                 Trained in mining engineering at the Federal University of Technology, Akure, he
-                cut his teeth on the ground itself: geotechnical investigations, soil testing, and
-                site characterisation for federal institutions, active quarries, and earthworks
-                firms across Nigeria, including quality control and geotechnics under the Federal
-                Ministry of Works.
+                worked in geological mapping, geotechnical investigation and quality control. His experience includes work with quarries, earthworks firms and the Federal Ministry of Works.
               </p>
               <p>
                 In parallel, he became a nationally recognised student leader, rising from
@@ -171,16 +163,11 @@ export default function AboutPage() {
                 stewardship across university, state, and national platforms.
               </p>
               <p>
-                Today he leads BitLayerX Technologies, which he founded in 2025. As CEO he runs end
-                to end product delivery across strategy, UI/UX design, full stack development,
-                deployment and business process automation, accelerating business digitalisation
-                across Nigeria and international markets.
+                He founded BitLayerX Technologies in Abuja in 2025. His team works with clients in Nigeria and abroad to define product strategies, design digital experiences and build systems that automate routine work.
               </p>
               <p>
-                Every day he writes <span className="font-semibold text-ink">Words on Marble</span>: one
-                principle from scripture, made practical for life, leadership and work, delivered by
-                email and WhatsApp and shared as videos and posts on YouTube, Instagram, TikTok and
-                LinkedIn. Its conviction is his own: be so good at what you do that you cannot be
+                Monday to Friday, he writes <span className="font-semibold text-ink">Words on Marble</span>: one
+                principle from scripture, made practical for life, leadership and work. Its conviction is his own: be so good at what you do that you cannot be
                 ignored, start each day with God, and finish what you begin.
               </p>
             </div>
@@ -195,8 +182,8 @@ export default function AboutPage() {
             index="02"
             eyebrow="Recognition"
             title="Credentials"
-            accent="& mandates."
-            intro="Conferred by institutions, not claimed on a website. Each one is on the public record."
+            accent="and roles."
+            intro="Professional qualifications and elected positions."
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {credentials.map((item, i) => (
@@ -260,9 +247,9 @@ export default function AboutPage() {
           <SectionHeading
             index="04"
             eyebrow="Expertise"
-            title="One engineer,"
-            accent="many grounds."
-            intro="The working toolkit: field, studio and spreadsheet, held to the same standard."
+            title="Areas of"
+            accent="practice."
+            intro="How Opeyemi applies his training in the field and in product development."
           />
           <div className="grid overflow-hidden rounded-3xl border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3 [&>*]:bg-paper gap-px">
             {expertise.map((item, i) => {
@@ -368,9 +355,9 @@ export default function AboutPage() {
       </section>
 
       <CTA
-        title="The next chapter"
-        accent="is being engineered."
-        body="Partnerships, products, and people built to last. If that is the kind of work you do, let us talk."
+        title="Work with"
+        accent="Opeyemi."
+        body="Share a project brief, propose a partnership or invite Opeyemi to speak."
         primary={{ label: "Start a conversation", href: "/contact" }}
         secondary={{ label: "Explore ventures", href: "/ventures" }}
       />

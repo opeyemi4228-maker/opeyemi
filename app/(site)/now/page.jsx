@@ -15,7 +15,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Now",
   description:
-    "What Opeyemi T. Ojurongbe is working on at the moment: current projects, current reading, and what is next.",
+    "Opeyemi T. Ojurongbe’s current projects, engineering practice and writing.",
   path: "/now",
 });
 
@@ -24,7 +24,7 @@ const LAST_UPDATED = "December 2026";
 const entries = [
   {
     heading: "Building",
-    body: "Leading BitLayerX Technologies as Founder and CEO. At BitLayerX the work is end to end: understanding how a business actually runs, designing the interface, building the system, and handing it over so it keeps working without him in the room.",
+    body: "As CEO and Founder of BitLayerX Technologies, Opeyemi leads a team focused on product strategy, design engineering and business process automation.",
   },
   {
     heading: "Practising",
@@ -32,7 +32,7 @@ const entries = [
   },
   {
     heading: "Writing",
-    body: "Words on Marble, every day: one principle from scripture, made practical for life, leadership and work, by email and on WhatsApp. Longer essays on system design and leadership sit on the Insights page.",
+    body: "Words on Marble, every day from Monday to Friday: one principle from scripture, made practical for life, leadership and work. Longer essays on system design and leadership sit on the Insights page.",
   },
   {
     heading: "Open to",
@@ -45,8 +45,8 @@ export default function NowPage() {
     <>
       <PageHeader
         eyebrow="Now"
-        title="What Opeyemi Is Doing Now"
-        description="A snapshot rather than a CV: what he is building, practising and writing at the moment."
+        title="Current work"
+        description="An update from Abuja on BitLayerX, engineering and Words on Marble."
         facts={[
           { label: "Last updated", value: LAST_UPDATED },
           { label: "Based", value: siteConfig.location },
@@ -76,9 +76,9 @@ export default function NowPage() {
       </section>
 
       <CTA
-        title="Overlap with"
-        accent="your work?"
-        body="If any of that touches what you are building, Opeyemi would like to hear about it."
+        title="Working on"
+        accent="something similar?"
+        body="Write to Opeyemi about a project or a possible collaboration."
         primary={{ label: "Start a conversation", href: "/contact" }}
         secondary={null}
       />

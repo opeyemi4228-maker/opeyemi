@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Media",
   description:
-    "Photography, appearances and the stories behind them. Press-ready images of Opeyemi T. Ojurongbe, Founder and CEO of BitLayerX Technologies.",
+    "Photography, appearances and the stories behind them. Press-ready images of Opeyemi T. Ojurongbe, CEO and Founder of BitLayerX Technologies.",
   path: "/media",
 });
 
@@ -72,8 +72,8 @@ export default function MediaPage() {
     <>
       <PageHeader
         eyebrow="Media"
-        title="Every Picture, a Story"
-        description="Press, appearances, and the moments in between, each frame with the story behind it."
+        title="In pictures"
+        description="Explore photographs from Opeyemi’s work and public appearances, with the story behind each one."
         facts={[
           { label: "Frames", value: String(gallery.length) },
           { label: "Usage", value: "Press and event use" },
@@ -112,7 +112,7 @@ export default function MediaPage() {
       <CTA
         title="Press, features"
         accent="and appearances."
-        body="Bios at three lengths, downloadable photography and speaking topics are ready on the speaker kit. For interviews and features, write directly."
+        body="The speaker kit includes biographies, portraits and talk topics. Contact Opeyemi directly for interviews and features."
         primary={{ label: "Open the speaker kit", href: "/speaking" }}
         secondary={{ label: "Press enquiry", href: "/contact" }}
       />

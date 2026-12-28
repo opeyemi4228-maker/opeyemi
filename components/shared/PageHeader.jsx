@@ -8,12 +8,12 @@ import SplitReveal from "@/components/ui/SplitReveal";
 
 export default function PageHeader({ eyebrow, title, description, facts, mark = "." }) {
   return (
-    <section className="bg-paper px-4 pt-28 pb-10 sm:px-6 md:pt-36 md:pb-12 lg:px-8 lg:pt-40">
+    <section className="bg-linear-to-b from-alabaster to-paper px-4 pt-28 pb-10 sm:px-6 md:pt-36 md:pb-12 lg:px-8 lg:pt-40">
       <div className="mx-auto max-w-304">
         {eyebrow && (
           <ScrollReveal y={12}>
             <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-gold" />
+              <span aria-hidden="true" className="h-0.5 w-9 shrink-0 bg-gold" />
               <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-slate">
                 {eyebrow}
               </p>
@@ -24,14 +24,14 @@ export default function PageHeader({ eyebrow, title, description, facts, mark = 
           as="h1"
           immediate
           delay={0.1}
-          className="mt-6 max-w-5xl font-display text-[clamp(2.6rem,7.5vw,6rem)] leading-[0.95] font-extrabold tracking-[-0.045em] text-balance text-ink"
+          className="mt-6 max-w-5xl font-display text-[clamp(1.95rem,7vw,5.5rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance text-ink"
         >
           {title}
           <span className="text-gold">{mark}</span>
         </SplitReveal>
         {description && (
-          <ScrollReveal y={16} delay={0.35}>
-            <p className="mt-7 max-w-2xl text-[17px] leading-relaxed text-slate md:text-lg">
+          <ScrollReveal y={16} delay={0.12}>
+            <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-graphite md:text-lg">
               {description}
             </p>
           </ScrollReveal>
@@ -39,7 +39,7 @@ export default function PageHeader({ eyebrow, title, description, facts, mark = 
       </div>
 
       {facts?.length ? (
-        <dl className="mx-auto mt-10 grid max-w-304 border-y border-hairline sm:grid-cols-2 md:mt-16 lg:grid-cols-4">
+        <dl className="mx-auto mt-8 grid max-w-304 border-y border-hairline sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
           {facts.map((f, i) => (
             <div
               key={f.label}

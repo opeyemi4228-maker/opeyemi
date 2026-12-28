@@ -1,4 +1,4 @@
-// 03 · What is Words on Marble? Answered on black: the left column says
+// 03 · Faith and work Answered on black: the left column says
 // what it is, how often, and how to receive it; the right column is the
 // latest edition itself, as text (title, its scripture, the closing line),
 // with a door to read it in full.
@@ -10,7 +10,7 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 import PillLink from "@/components/ui/PillLink";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { wordsOnMarble, whatsappHref, editionDate } from "@/data/wordsOnMarble";
+import { wordsOnMarble, editionDate } from "@/data/wordsOnMarble";
 
 export default function WordsOnMarbleFeature() {
   return (
@@ -19,30 +19,34 @@ export default function WordsOnMarbleFeature() {
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16 lg:px-8">
         <div>
           <SectionLabel index="04" tone="dark">
-            What is Words on Marble?
+            Faith and work
           </SectionLabel>
           <SplitReveal className="mt-6 font-display text-[clamp(2.5rem,6vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.045em]">
-            Words worth
+            Words on
             <br />
-            <span className="text-gold">carving.</span>
+            <span className="text-gold">Marble.</span>
           </SplitReveal>
           <p className="mt-6 max-w-md text-[17px] leading-relaxed text-porcelain/75">
-            {wordsOnMarble.summary}
+            In each short reflection, I take a passage of Scripture and explore a choice we face in everyday life, from protecting our time to finishing what we start.
           </p>
 
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <PillLink href="/words-on-marble#subscribe" tone="gold" size="lg">
-              Subscribe
+              Subscribe by email
             </PillLink>
+            {wordsOnMarble.whatsapp ? (
             <a
-              href={whatsappHref()}
-              {...(wordsOnMarble.whatsapp ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              href={wordsOnMarble.whatsapp}
+              target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 border-b border-porcelain/30 pb-1 text-sm font-semibold text-porcelain transition-colors hover:border-gold hover:text-gold"
             >
               <FaWhatsapp aria-hidden="true" className="size-4 text-[#25D366]" />
-              Or join on WhatsApp
+              Join on WhatsApp
             </a>
+            ) : (
+              <Link href="/words-on-marble" className="border-b border-gold pb-1 text-sm font-semibold hover:text-gold">Browse all editions</Link>
+            )}
           </div>
         </div>
 
@@ -66,7 +70,7 @@ function LatestEdition({ edition }) {
         <span className="text-gold-ink">Latest edition</span>
         <span className="text-slate">{editionDate(edition)}</span>
       </span>
-      <span className="mt-6 block font-display text-[clamp(2rem,4vw,3.25rem)] leading-[0.98] font-black tracking-[-0.045em]">
+      <span className="mt-6 block font-display text-[clamp(1.5rem,6vw,3.25rem)] leading-[0.98] font-black tracking-[-0.045em]">
         {edition.title}
       </span>
       <span className="mt-4 block max-w-lg text-[16px] leading-relaxed text-graphite">{edition.summary}</span>

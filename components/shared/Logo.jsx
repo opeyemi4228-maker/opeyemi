@@ -1,20 +1,14 @@
 // The brand mark and its lockup. What the mark means, and its exact
 // geometry, live in lib/logo-geometry.js.
 //
-// Two colours, both inherited: the structure (ring, bar, shaft) takes
-// currentColor; the strata take --logo-accent — gold-ink on paper, the
-// brighter gold on ink. `simple` drops to two heavier strata for
-// favicon-sized renders, where three blur together.
+// Two colours, both inherited: the O takes currentColor; the full stop takes
+// --logo-accent — gold-ink on paper, the brighter gold on ink.
 
-import { useId } from "react";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/data/site";
-import { BAR, RING, STEM, STRATA_LEFT, STRATA_RIGHT, strata } from "@/lib/logo-geometry";
+import { RING, STOP } from "@/lib/logo-geometry";
 
-export function LogoMark({ className, simple = false, title, ...rest }) {
-  const clip = `logo-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const { rows, h } = strata(simple);
-
+export function LogoMark({ className, title, ...rest }) {
   return (
     <svg
       viewBox="0 0 64 64"
@@ -25,31 +19,15 @@ export function LogoMark({ className, simple = false, title, ...rest }) {
       aria-hidden={title ? undefined : true}
       {...rest}
     >
-      <defs>
-        <clipPath id={clip}>
-          <circle cx="32" cy="32" r={RING.clip} />
-        </clipPath>
-      </defs>
-      <circle cx="32" cy="32" r={RING.r} stroke="currentColor" strokeWidth={RING.width} />
-      <g clipPath={`url(#${clip})`}>
-        <rect x="0" y={BAR.y} width="64" height={BAR.h} fill="currentColor" />
-        <rect x={STEM.x} y={BAR.y} width={STEM.w} height="43" fill="currentColor" />
-        <g fill="var(--logo-accent, var(--color-gold-ink))">
-          {rows.map((y) => (
-            <g key={y}>
-              <rect x={STRATA_LEFT.x} y={y} width={STRATA_LEFT.w} height={h} />
-              <rect x={STRATA_RIGHT.x} y={y} width={STRATA_RIGHT.w} height={h} />
-            </g>
-          ))}
-        </g>
-      </g>
+      <circle cx={RING.cx} cy={RING.cy} r={RING.r} stroke="currentColor" strokeWidth={RING.width} />
+      <circle cx={STOP.cx} cy={STOP.cy} r={STOP.r} fill="var(--logo-accent, var(--color-gold-ink))" />
     </svg>
   );
 }
 
 /**
- * Mark + name. `subline` adds "Engineer · CEO · Leader" beneath the name.
- * On a dark surface pass `inverse` so the strata switch to the light gold.
+ * Mark + name. `subline` adds "CEO & Founder" beneath the name.
+ * On a dark surface pass `inverse` so the full stop switches to the light gold.
  */
 export default function Logo({ className, markClassName, nameClassName, subline = false, inverse = false }) {
   return (
@@ -69,7 +47,7 @@ export default function Logo({ className, markClassName, nameClassName, subline 
               inverse ? "text-gold" : "text-gold-ink"
             )}
           >
-            Engineer · CEO · Leader
+            {siteConfig.tagline}
           </span>
         )}
       </span>

@@ -18,7 +18,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Contact",
   description:
-    "Partnerships, speaking, and press enquiries for Opeyemi T. Ojurongbe, Founder and CEO of BitLayerX Technologies. Direct email, no gatekeeping.",
+    "Partnerships, speaking, and press enquiries for Opeyemi T. Ojurongbe, CEO and Founder of BitLayerX Technologies. Direct email, no gatekeeping.",
   path: "/contact",
 });
 
@@ -38,7 +38,7 @@ const channels = [
   {
     Icon: Landmark,
     title: "Words on Marble",
-    detail: "A question for a future edition, a testimony, or a request to be added on WhatsApp.",
+    detail: "A question for a future edition, or a testimony to share.",
     action: { label: "Use the form", href: "#enquiry" },
   },
   {
@@ -54,8 +54,8 @@ export default function ContactPage() {
     <>
       <PageHeader
         eyebrow="Contact"
-        title="Start a Conversation"
-        description="A product to launch, a partnership to explore, a talk to book, or a word for Words on Marble. Write directly; the door is open."
+        title="Get in touch"
+        description="For project enquiries, tell Opeyemi what you want to build and when you need it. For speaking invitations, include the date, audience and venue."
       />
 
       {/* ---- Direct line ---- */}

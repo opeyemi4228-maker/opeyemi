@@ -47,7 +47,7 @@ export const timeline = [
     year: "2025",
     title: "Founded BitLayerX Technologies",
     description:
-      "Launched a digital solutions enterprise as Founder & CEO, accelerating business digitalisation across Nigeria and international markets, while serving as Design Engineer and Full Stack Developer at SUNADAK Global Investment Limited for national service and contributing as a Junior Mining Engineer at Noble ACE Earthworks, Abuja.",
+      "Launched a digital solutions enterprise as CEO & Founder, accelerating business digitalisation across Nigeria and international markets, while serving as Design Engineer and Full Stack Developer at SUNADAK Global Investment Limited for national service and contributing as a Junior Mining Engineer at Noble ACE Earthworks, Abuja.",
   },
   {
     year: "2026",

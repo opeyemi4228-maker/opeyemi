@@ -11,7 +11,7 @@ import { logoDataUrl } from "@/lib/logo-svg";
 import { ogFonts } from "@/lib/og-fonts";
 import { SITE_URL } from "@/lib/seo";
 
-export const alt = `${siteConfig.name}: engineer, CEO and leader`;
+export const alt = `${siteConfig.name}: CEO and Founder of BitLayerX Technologies`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -34,7 +34,7 @@ export default async function OpengraphImage() {
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
             <img src={logoDataUrl()} width={64} height={64} alt="" />
             <div style={{ fontSize: 19, letterSpacing: 4, color: "#c9a24b", textTransform: "uppercase" }}>
-              Engineer · CEO · Leader
+              {siteConfig.tagline}
             </div>
           </div>
 
@@ -66,7 +66,7 @@ export default async function OpengraphImage() {
                 color: "#d4d4d8",
               }}
             >
-              Registered engineer. Founder and CEO of BitLayerX Technologies. Author of Words on Marble.
+              CEO and Founder of BitLayerX Technologies. Mining engineer and author of Words on Marble.
             </div>
           </div>
 

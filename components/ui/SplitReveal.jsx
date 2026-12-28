@@ -109,7 +109,9 @@ export default function SplitReveal({
           if (p.br) return <br key={`br-${i}`} />;
           const idx = n++;
           return (
-            <span key={i} className="-mb-[0.08em] inline-block overflow-hidden pb-[0.08em] align-bottom whitespace-nowrap">
+            // Wider than the word as well as taller: tight tracking pulls the
+            // box in past the last glyph, which would slice its full stop.
+            <span key={i} className="-mr-[0.1em] -mb-[0.08em] inline-block overflow-hidden pr-[0.1em] pb-[0.08em] align-bottom whitespace-nowrap">
               <span
                 className="inline-block animate-rise"
                 // --intro: set by the welcome screen on a full load, so the
@@ -140,9 +142,9 @@ export default function SplitReveal({
         return (
           <span
             key={i}
-            // Slightly taller than the line so descenders and the gold
-            // full stop are never clipped by the mask.
-            className="inline-block overflow-hidden pb-[0.08em] -mb-[0.08em] align-bottom whitespace-nowrap"
+            // Slightly taller and wider than the word so descenders and the
+            // gold full stop are never clipped by the mask.
+            className="-mr-[0.1em] -mb-[0.08em] inline-block overflow-hidden pr-[0.1em] pb-[0.08em] align-bottom whitespace-nowrap"
           >
             <motion.span className="inline-block will-change-transform" variants={word} custom={idx}>
               {content(p)}

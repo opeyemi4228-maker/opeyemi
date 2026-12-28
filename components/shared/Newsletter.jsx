@@ -1,10 +1,9 @@
 "use client";
 
-// Words on Marble signup: the daily note, by email or on WhatsApp.
+// Words on Marble signup: the weekday note, by email.
 // The email form saves the address for the dashboard's subscriber list and
-// falls back to an email to the owner if the database is unreachable. The
-// WhatsApp button uses the invite link in data/wordsOnMarble.js, or, until
-// one is set, opens an email asking to be added.
+// falls back to an email to the owner if the database is unreachable. A
+// WhatsApp button appears once an invite link is set in data/wordsOnMarble.js.
 
 import { useActionState, useEffect } from "react";
 import { usePathname } from "next/navigation";
@@ -12,7 +11,7 @@ import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { subscribe } from "@/lib/actions/public";
 import { siteConfig } from "@/data/site";
-import { wordsOnMarble, whatsappHref } from "@/data/wordsOnMarble";
+import { wordsOnMarble } from "@/data/wordsOnMarble";
 import { cn } from "@/lib/utils";
 
 export default function Newsletter() {
@@ -28,7 +27,6 @@ export default function Newsletter() {
   }, [state]);
 
   const done = state?.status === "success";
-  const whatsapp = whatsappHref();
 
   return (
     <div id="newsletter" className="relative isolate scroll-mt-28 overflow-hidden rounded-[28px] bg-ink px-6 py-12 text-porcelain sm:px-12 sm:py-16">
@@ -38,15 +36,16 @@ export default function Newsletter() {
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="h-px w-8 bg-gold" />
             <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-gold">
-              Words on Marble · {wordsOnMarble.cadence}
+              Words on Marble
+              <span className="hidden sm:inline"> · {wordsOnMarble.cadence}</span>
             </p>
           </div>
           <h2 className="mt-5 font-display text-[clamp(2rem,4vw,3.25rem)] leading-[1] font-extrabold tracking-[-0.04em]">
             Words worth <span className="text-gold">carving.</span>
           </h2>
           <p className="mt-4 max-w-md text-[15px] leading-relaxed text-fog">
-            One principle from scripture, every day, for life, leadership and
-            work. By email or on WhatsApp. Read in a minute; kept for longer.
+            One principle from scripture, Monday to Friday, for life, leadership
+            and work. Read in a minute; kept for longer.
           </p>
         </div>
 
@@ -102,9 +101,11 @@ export default function Newsletter() {
           >
             {state && !done ? state.message : null}
           </p>
+          {wordsOnMarble.whatsapp && (
           <a
-            href={whatsapp}
-            {...(wordsOnMarble.whatsapp ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            href={wordsOnMarble.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-2 inline-flex h-12 items-center gap-3 rounded-full border border-porcelain/20 pr-5 pl-2 text-sm font-semibold text-porcelain transition-colors hover:border-porcelain"
           >
             <span className="grid size-8 place-items-center rounded-full bg-[#25D366] text-ink">
@@ -112,6 +113,7 @@ export default function Newsletter() {
             </span>
             Or join on WhatsApp
           </a>
+          )}
         </div>
       </div>
     </div>

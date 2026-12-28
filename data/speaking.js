@@ -10,18 +10,15 @@
 export const bios = [
   {
     length: "Short",
-    words: "25 words",
-    text: "Opeyemi T. Ojurongbe is a registered mining engineer with the Nigerian Society of Engineers, the Founder and CEO of BitLayerX Technologies, and the author of Words on Marble.",
+    text: "Opeyemi T. Ojurongbe is the CEO and Founder of BitLayerX Technologies, a mining engineer and the author of Words on Marble. He lives in Abuja, Nigeria.",
   },
   {
     length: "Medium",
-    words: "75 words",
-    text: "Opeyemi T. Ojurongbe is a registered mining engineer (NSE) and a design engineer. He is the Founder and CEO of BitLayerX Technologies, a digital solutions enterprise accelerating business digitalisation across Nigeria and international markets. He trained in mining engineering at the Federal University of Technology, Akure, and worked in geotechnics and quality control for federal institutions before moving into product design and software. He served as National Vice President of the Nigerian Universities Engineering Students Association, and writes Words on Marble, a daily principle from scripture for life, leadership and work.",
+    text: "Opeyemi T. Ojurongbe is the CEO and Founder of BitLayerX Technologies, where he leads a team working across product strategy, design and engineering. He studied mining engineering at the Federal University of Technology, Akure, and worked in geotechnics and quality control. A former national vice president of the Nigerian Universities Engineering Students Association, he writes Words on Marble, a weekday reflection on faith, work and leadership.",
   },
   {
     length: "Long",
-    words: "200 words",
-    text: "Opeyemi T. Ojurongbe is a registered mining engineer with the Nigerian Society of Engineers, and a design engineer: the Founder and CEO of BitLayerX Technologies. His career runs on a single conviction: the disciplines that keep a mine safe, namely measurement, standards, and accountability, are the same disciplines that make software people trust and leadership people believe in. Trained in mining engineering at the Federal University of Technology, Akure, he began in the field: soil investigation, site characterisation, and materials testing across quarries and earthworks firms, including quality control and geotechnics under the Director at the Federal Ministry of Works. He is also a certified GIS professional, trained at the University of Karnataka and the State Institute of Urban Development in India. In parallel he built a national leadership record, rising from Financial Secretary of a students' federation to National Vice President and South West Coordinator of the Nigerian Universities Engineering Students Association. He completed the National Youth Service Corps with distinction of service. Today he leads end to end product delivery at BitLayerX, from user experience design and full stack development to deployment and business process automation, and writes Words on Marble, a daily principle from scripture for life, leadership and work.",
+    text: "Opeyemi T. Ojurongbe is the CEO and Founder of BitLayerX Technologies and a registered mining engineer. He leads a multidisciplinary team that helps organisations plan digital products, prototype interfaces and automate business processes.\n\nOpeyemi studied mining engineering at the Federal University of Technology, Akure. His field experience includes geotechnical investigation and quality control at the Federal Ministry of Works, as well as work with quarries and earthworks firms. He also trained in geographic information systems in India.\n\nHe served as national vice president and South West coordinator of the Nigerian Universities Engineering Students Association. In 2025, he founded BitLayerX in Abuja. His team works with clients in Nigeria and abroad.\n\nOpeyemi writes Words on Marble, a weekday reflection that connects a passage of scripture with a practical question about life, leadership or work.",
   },
 ];
 
