@@ -1,7 +1,8 @@
 // Opeyemi T. Ojurongbe — site database.
 //
 // Small on purpose. The public site stays static; the database holds only
-// what visitors send in (enquiries, newsletter sign-ups) and what the owner
+// what visitors send in (enquiries, newsletter sign-ups), an anonymous count of
+// page views, and what the owner
 // needs to read them (one admin account, its sessions, a rate-limit ledger).
 //
 // `prisma-client-js` rather than the newer `prisma-client` generator: this is
@@ -61,6 +62,28 @@ model Subscriber {
   unsubscribedAt DateTime?
 
   @@index([status, createdAt])
+}
+
+// One page opened by one visitor. Nobody is identifiable here: `visitor` is a
+// one-way code that changes every day, no address is stored, and the place is
+// the approximate one the host derives from the network. See lib/analytics.js.
+model PageView {
+  id        BigInt   @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  visitor   String   @db.Char(32)
+  path      String   @db.VarChar(200)
+  // The first page of a visit, which is the only one with a meaningful source.
+  entry     Boolean  @default(true)
+  source    String?  @db.VarChar(80)
+  country   String?  @db.Char(2)
+  region    String?  @db.VarChar(10)
+  city      String?  @db.VarChar(100)
+  device    String   @db.VarChar(10)
+  browser   String   @db.VarChar(20)
+  os        String   @db.VarChar(20)
+
+  @@index([createdAt])
+  @@index([visitor, createdAt])
 }
 
 // ──────────────────────────────────────────────────────────────── owner

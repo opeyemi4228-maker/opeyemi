@@ -1,5 +1,5 @@
-// Privacy policy. Written to describe what this site actually does: no
-// analytics or visitor cookies; the two forms store what is typed into them.
+// Privacy policy. Written to describe what this site actually does: an
+// anonymous, cookieless visitor count (lib/analytics.js); the two forms store what is typed into them.
 // If what the forms collect changes, this page must change with it.
 
 import LegalPage from "@/components/shared/LegalPage";
@@ -17,7 +17,7 @@ const sections = [
   {
     heading: "The short version",
     body: [
-      "This website collects only what you choose to send it: an enquiry through the contact form, or an email address through the newsletter field. It runs no analytics, sets no cookies on visitors, and has no advertising or tracking scripts of any kind.",
+      "This website stores what you choose to send it, an enquiry or an email address, and keeps an anonymous count of visits. It sets no cookies on visitors, does not store your IP address, and has no advertising or third party tracking scripts of any kind.",
     ],
   },
   {
@@ -25,6 +25,14 @@ const sections = [
     body: [
       "When you send an enquiry, your name, email address, chosen topic, message, and the page you sent it from are stored in this site's database so they can be read and answered. Nothing else about you is attached to it.",
       "Enquiries are read only by Opeyemi T. Ojurongbe. They are not added to a marketing list, sold, or shared with anyone. If an email alert service is used to announce a new enquiry, your message passes through it solely to deliver that alert.",
+    ],
+  },
+  {
+    heading: "Counting visits",
+    body: [
+      "To understand which pages are useful and where readers come from, the site records each page view: the page, the time, the site or link that led here, the type of device, browser and operating system, and an approximate location (country, region and city) that the hosting provider works out from the network you are using.",
+      "None of this identifies you. Your IP address is not stored. It is combined with your browser type and turned into a one-way code that changes every day, so a visit on one day cannot be linked to a visit on another. The records stay in this site's own database, are read only by Opeyemi T. Ojurongbe, are never sold or shared, and are deleted after 13 months.",
+      "If your browser sends a Do Not Track or Global Privacy Control signal, your visits are not counted at all.",
     ],
   },
   {
@@ -54,7 +62,7 @@ const sections = [
   {
     heading: "Keeping and deleting your data",
     body: [
-      "Enquiries are kept for as long as the conversation is useful and are then archived or deleted. Newsletter addresses are kept until you unsubscribe.",
+      "Enquiries are kept for as long as the conversation is useful and are then archived or deleted. Newsletter addresses are kept until you unsubscribe. Anonymous visit records are deleted after 13 months.",
       `To see, correct, or delete anything you have sent through this site, write to ${siteConfig.email}. It will be done promptly, and you will be told when it has been.`,
     ],
   },
@@ -66,7 +74,7 @@ export default function PrivacyPage() {
       eyebrow="Legal"
       title="Privacy Policy"
       description="What this site keeps, why, and how to have it removed. In short: only what you choose to send."
-      updated="November 2026"
+      updated="December 2026"
       sections={sections}
     />
   );

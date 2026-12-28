@@ -11,6 +11,7 @@ import { db, isDatabaseConfigured } from "@/lib/db";
 import { createSession, destroySession, requireAdmin } from "@/lib/auth/session";
 import { hashPassword, passwordProblem, verifyPassword } from "@/lib/auth/password.mjs";
 import { normaliseLoginId } from "@/lib/auth/login-id.mjs";
+import { deleteOldVisits } from "@/lib/analytics";
 import { rateLimit, resetRateLimit } from "@/lib/ratelimit";
 import { isEmail, normaliseEmail, text } from "@/lib/validate";
 
@@ -76,6 +77,7 @@ export async function signIn(_prev, formData) {
   await db().adminUser.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } });
   // Housekeeping: drop expired sessions while we are here.
   await db().adminSession.deleteMany({ where: { expiresAt: { lt: new Date() } } });
+  await deleteOldVisits().catch(() => {});
 
   redirect(safeNext(formData.get("next")));
 }

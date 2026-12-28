@@ -3,6 +3,7 @@
 
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import VisitCounter from "@/components/analytics/VisitCounter";
 import { siteConfig } from "@/data/site";
 import { SITE_URL, jsonLd } from "@/lib/seo";
 
@@ -87,6 +88,7 @@ export default function SiteLayout({ children }) {
       <Navbar />
       <main id="main">{children}</main>
       <Footer />
+      <VisitCounter />
       <script {...jsonLd(structuredData())} />
     </>
   );

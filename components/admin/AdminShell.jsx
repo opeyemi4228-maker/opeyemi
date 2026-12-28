@@ -6,13 +6,14 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ExternalLink, Inbox, LayoutDashboard, LogOut, Mail, Menu, ShieldCheck, X } from "lucide-react";
+import { ExternalLink, Globe, Inbox, LayoutDashboard, LogOut, Mail, Menu, ShieldCheck, X } from "lucide-react";
 import { signOut } from "@/app/admin/actions";
 import { LogoMark } from "@/components/shared/Logo";
 import { cn } from "@/lib/utils";
 
 const NAV = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard, exact: true },
+  { href: "/admin/visitors", label: "Visitors", icon: Globe },
   { href: "/admin/messages", label: "Messages", icon: Inbox, badge: "unread" },
   { href: "/admin/subscribers", label: "Subscribers", icon: Mail },
   { href: "/admin/account", label: "Account & security", icon: ShieldCheck },
@@ -28,6 +29,15 @@ export default function AdminShell({ admin, unread, children }) {
     setLastPath(pathname);
     setOpen(false);
   }
+
+  // Marks this browser as the owner's, so their own visits are not counted.
+  React.useEffect(() => {
+    try {
+      localStorage.setItem("oto-owner", "1");
+    } catch {
+      /* storage blocked: their visits simply count */
+    }
+  }, []);
 
   React.useEffect(() => {
     if (!open) return;
