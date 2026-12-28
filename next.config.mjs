@@ -22,6 +22,9 @@ const nextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    // Keep each resized photo for a month, so visitors are not the ones who
+    // wait while it is made again.
+    minimumCacheTTL: 2678400,
     // The hero portrait is the largest thing a first-time visitor sees, so it
     // is served at quality 90. Next 15 requires every quality used in the app
     // to be declared here, and Next 16 turns the warning into an error.

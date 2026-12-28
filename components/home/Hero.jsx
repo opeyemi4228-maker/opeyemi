@@ -7,9 +7,7 @@
 // things he leads, each one a door to its own page, so a visitor knows who
 // this is and what he does before scrolling at all.
 //
-// The entrance is CSS, timed off --intro: on a full page load the welcome
-// screen sets it so the name rises just as the curtain lifts; on a move
-// between pages it is zero and the hero plays at once.
+// The entrance is CSS and brief, so it plays from the first paint.
 
 import Image from "next/image";
 import Link from "next/link";
@@ -21,7 +19,7 @@ import { wordsOnMarble } from "@/data/wordsOnMarble";
 import { siteConfig } from "@/data/site";
 import OrgMark from "@/components/shared/OrgMark";
 
-const after = (s) => ({ animationDelay: `calc(var(--intro, 0s) + ${s}s)` });
+const after = (s) => ({ animationDelay: `${s * 0.5}s` });
 
 const rail = [
   ...organisations.map((o) => ({
@@ -69,7 +67,7 @@ export default function Hero() {
           priority
           quality={90}
           sizes="(min-width: 1024px) 60vw, 100vw"
-          className="animate-[hero-photo_1.8s_cubic-bezier(0.22,1,0.36,1)_both] object-cover object-[62%_8%] grayscale contrast-[1.05] sm:object-[60%_10%] lg:object-[50%_12%]"
+          className="animate-[hero-photo_0.9s_cubic-bezier(0.22,1,0.36,1)_both] object-cover object-[62%_8%] grayscale contrast-[1.05] sm:object-[60%_10%] lg:object-[50%_12%]"
           style={after(0)}
         />
         <div
@@ -96,8 +94,8 @@ export default function Hero() {
           <SplitReveal
             as="h1"
             immediate
-            delay={0.12}
-            stagger={0.1}
+            delay={0.06}
+            stagger={0.05}
             // Width and height both set the size, so on a short laptop screen
             // the name gives way before the rail is pushed off the bottom.
             // Phones: sized so "OJURONGBE." (with its stop) spans the measure

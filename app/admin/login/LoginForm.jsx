@@ -15,13 +15,15 @@ export default function LoginForm({ next }) {
       <input type="hidden" name="next" value={next} />
       <div>
         <label htmlFor="login-email" className={labelStyles}>
-          Email
+          Phone number or email
         </label>
         <input
           key={state?.email ?? "fresh"}
           id="login-email"
           name="email"
-          type="email"
+          type="text"
+          autoCapitalize="none"
+          spellCheck={false}
           required
           autoFocus
           autoComplete="username"

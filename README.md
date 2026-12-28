@@ -24,10 +24,10 @@ contact and newsletter forms fall back to opening the visitor's email app.
    `DATABASE_URL`. Add the same variables in your host's settings (Vercel →
    Project → Settings → Environment Variables).
 3. **Create the tables:** `npm run db:migrate`
-4. **Create your account:** `npm run admin:create` (asks for name, email, password)
+4. **Create your account:** `npm run admin:create` (asks for name, phone number or email, password)
 5. Sign in at **`/admin`**.
 
-Forgot the password? Run `npm run admin:create` again with the same email:
+Forgot the password? Run `npm run admin:create` again with the same phone number or email:
 it resets the password and signs out every device.
 
 ### What the dashboard does

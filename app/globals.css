@@ -55,8 +55,8 @@
   /* Opening animations run in CSS, not JS, so they start on the first paint
      instead of waiting for hydration: the name is never invisible while a
      slow phone downloads scripts. */
-  --animate-rise: rise 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-fade-up: fade-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   @keyframes rise {
     from {
@@ -171,6 +171,78 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Reveal ---------- */
+/* Entrances for hooks/useReveal.js. No attribute means visible; "wait" is only
+   ever set by script, on something still below the screen. */
+.reveal-lift[data-reveal="wait"] {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 28px));
+}
+.reveal-lift[data-reveal="in"] {
+  animation: reveal-lift 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s) backwards;
+}
+.reveal-wipe[data-reveal="wait"] {
+  clip-path: inset(14% 6% round 28px);
+}
+.reveal-wipe[data-reveal="in"] {
+  animation: reveal-wipe 1s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s) backwards;
+}
+[data-reveal="wait"] > * > .reveal-word {
+  transform: translateY(105%);
+}
+[data-reveal="in"] > * > .reveal-word {
+  animation-name: rise;
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: backwards;
+}
+@keyframes reveal-lift {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 28px));
+  }
+}
+@keyframes reveal-wipe {
+  from {
+    clip-path: inset(14% 6% round 28px);
+  }
+  to {
+    clip-path: inset(0 round 0);
+  }
+}
+@media print {
+  [data-reveal],
+  [data-reveal] .reveal-word {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* The full-screen phone menu, opening and closing. */
+.menu-panel {
+  animation: menu-in 0.35s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+.menu-panel[data-state="closing"] {
+  animation: menu-out 0.3s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+@keyframes menu-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes menu-out {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
   }
 }
 

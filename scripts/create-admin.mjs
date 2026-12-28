@@ -13,6 +13,7 @@ import { stdin, stdout } from "node:process";
 import { config as loadEnv } from "dotenv";
 import { PrismaPg } from "@prisma/adapter-pg";
 import prismaPkg from "../lib/generated/prisma/index.js";
+import { isLoginId, normaliseLoginId } from "../lib/auth/login-id.mjs";
 import { hashPassword, passwordProblem } from "../lib/auth/password.mjs";
 
 const { PrismaClient } = prismaPkg;
@@ -24,8 +25,6 @@ if (!process.env.DATABASE_URL) {
   console.error("\n  DATABASE_URL is not set. Add it to .env.local first (see .env.example).\n");
   process.exit(1);
 }
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 async function ask(rl, question, { hidden = false } = {}) {
   if (!hidden) return (await rl.question(question)).trim();
@@ -45,7 +44,7 @@ async function collect() {
   const rl = createInterface({ input: stdin, output: stdout, terminal: true });
   console.log("\n  Create the dashboard owner account\n");
   const name = (await ask(rl, "  Your name: ")) || "Owner";
-  const email = await ask(rl, "  Email (used to sign in): ");
+  const email = await ask(rl, "  Phone number or email (used to sign in): ");
   let password;
   for (;;) {
     password = await ask(rl, "  Password (12+ characters): ", { hidden: true });
@@ -63,9 +62,9 @@ async function collect() {
 }
 
 const input = await collect();
-const email = input.email.trim().toLowerCase();
-if (!EMAIL_RE.test(email)) {
-  console.error(`\n  "${input.email}" is not a valid email address.\n`);
+const email = normaliseLoginId(input.email);
+if (!isLoginId(email)) {
+  console.error(`\n  "${input.email}" is not a valid phone number or email address.\n`);
   process.exit(1);
 }
 const problem = passwordProblem(input.password);

@@ -24,7 +24,6 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import PillLink from "@/components/ui/PillLink";
 import { MenuToggleIcon } from "@/components/ui/MenuToggleIcon";
@@ -90,16 +89,31 @@ export default function Navbar() {
   const [overDark, setOverDark] = useOverDark(pathname, barRef);
   const [scrolled, setScrolled] = React.useState(false);
 
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 26, mass: 0.4 });
+  const progressRef = React.useRef(null);
 
   const close = React.useCallback(() => setOpen(false), []);
 
   React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      const room = document.documentElement.scrollHeight - window.innerHeight;
+      const read = room > 0 ? Math.min(1, Math.max(0, y / room)) : 0;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${read})`;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   // Route change: close the menu and take the new route's opening skin
@@ -251,10 +265,11 @@ export default function Navbar() {
       </nav>
 
       {/* Reading progress along the bar's base. */}
-      <motion.div
+      <div
+        ref={progressRef}
         aria-hidden="true"
-        style={{ scaleX: progress }}
-        className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-gold"
+        style={{ transform: "scaleX(0)" }}
+        className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-gold transition-transform duration-150 ease-out"
       />
 
       <SiteMenu open={open} pathname={pathname} onClose={close} />
@@ -268,6 +283,9 @@ export default function Navbar() {
 // closes; Escape closes it from anywhere.
 function SiteMenu({ open, pathname, onClose }) {
   const panelRef = React.useRef(null);
+  // Stays mounted while it closes, so the panel can lift away.
+  const [mounted, setMounted] = React.useState(open);
+  if (open && !mounted) setMounted(true);
 
   React.useEffect(() => {
     if (!open) return;
@@ -290,36 +308,32 @@ function SiteMenu({ open, pathname, onClose }) {
     }
   };
 
-  if (typeof document === "undefined") return null;
+  if (!mounted) return null;
 
   return createPortal(
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          key="menu"
+        <div
           id="site-menu"
           ref={panelRef}
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
           onKeyDown={onKeyDown}
-          initial={{ clipPath: "inset(0 0 100% 0)" }}
-          animate={{ clipPath: "inset(0 0 0% 0)" }}
-          exit={{ clipPath: "inset(0 0 100% 0)" }}
-          transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-ink text-porcelain xl:hidden"
+          data-state={open ? "open" : "closing"}
+          inert={!open}
+          onAnimationEnd={(e) => {
+            if (!open && e.target === e.currentTarget) setMounted(false);
+          }}
+          className="menu-panel fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-ink text-porcelain xl:hidden"
         >
           <div className="mx-auto flex min-h-full max-w-7xl flex-col gap-10 px-4 pt-24 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:px-6 md:pt-32 lg:px-8">
             <ul className="border-t border-porcelain/10">
               {navLinks.map((link, i) => {
                 const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
                 return (
-                  <motion.li
+                  <li
                     key={link.href}
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.2 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}
-                    className="border-b border-porcelain/10"
+                    style={{ animationDelay: `${0.08 + i * 0.03}s` }}
+                    className="animate-fade-up border-b border-porcelain/10"
                   >
                     <Link
                       href={link.href}
@@ -335,16 +349,14 @@ function SiteMenu({ open, pathname, onClose }) {
                       </span>
                       {link.label}
                     </Link>
-                  </motion.li>
+                  </li>
                 );
               })}
             </ul>
 
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-              className="grid gap-10 sm:grid-cols-2"
+            <div
+              style={{ animationDelay: "0.25s" }}
+              className="animate-fade-up grid gap-10 sm:grid-cols-2"
             >
               <div>
                 <p className="text-[11px] font-semibold tracking-[0.26em] text-fog uppercase">What he leads</p>
@@ -373,11 +385,9 @@ function SiteMenu({ open, pathname, onClose }) {
                 </PillLink>
                 <SocialLinks className="text-fog" />
               </div>
-            </motion.div>
+            </div>
           </div>
-        </motion.div>
-      )}
-    </AnimatePresence>,
+        </div>,
     document.body
   );
 }

@@ -4,24 +4,16 @@
 // viewport. Short travel, long ease: content arrives with weight rather
 // than bouncing in. `delay` staggers siblings (pass i * 0.08).
 //
-// Visitors who ask for reduced motion get the content in place from the
-// first frame, with no transition at all.
+// Anything on screen at first paint is simply there: see hooks/useReveal.js.
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useReveal } from "@/hooks/useReveal";
+import { cn } from "@/lib/utils";
 
-export default function ScrollReveal({ children, delay = 0, y = 28, className = "", as = "div" }) {
-  const reduce = useReducedMotion();
-  const Comp = motion[as] ?? motion.div;
-
+export default function ScrollReveal({ children, delay = 0, y = 28, className, as: Tag = "div" }) {
+  const ref = useReveal();
   return (
-    <Comp
-      className={className}
-      initial={reduce ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <Tag ref={ref} className={cn("reveal-lift", className)} style={{ "--reveal-y": `${y}px`, "--reveal-delay": `${delay}s` }}>
       {children}
-    </Comp>
+    </Tag>
   );
 }

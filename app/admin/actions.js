@@ -10,6 +10,7 @@ import { headers } from "next/headers";
 import { db, isDatabaseConfigured } from "@/lib/db";
 import { createSession, destroySession, requireAdmin } from "@/lib/auth/session";
 import { hashPassword, passwordProblem, verifyPassword } from "@/lib/auth/password.mjs";
+import { normaliseLoginId } from "@/lib/auth/login-id.mjs";
 import { rateLimit, resetRateLimit } from "@/lib/ratelimit";
 import { isEmail, normaliseEmail, text } from "@/lib/validate";
 
@@ -55,9 +56,10 @@ export async function signIn(_prev, formData) {
     return { error: "The database is not configured yet. See the setup steps below." };
   }
 
-  const email = normaliseEmail(text(formData, "email", 254));
+  // The account's `email` column holds its sign-in name: an email or a phone.
+  const email = normaliseLoginId(text(formData, "email", 254));
   const password = String(formData.get("password") ?? "");
-  if (!email || !password) return { error: "Enter your email and password.", email };
+  if (!email || !password) return { error: "Enter your phone number or email, and your password.", email };
 
   const limit = await rateLimit("login", { limit: 5, windowSeconds: 15 * 60 });
   if (!limit.ok) {
@@ -67,7 +69,7 @@ export async function signIn(_prev, formData) {
 
   const user = await db().adminUser.findUnique({ where: { email } });
   const valid = await verifyPassword(password, user?.passwordHash ?? DUMMY_HASH);
-  if (!user || !valid) return { error: "That email and password do not match.", email };
+  if (!user || !valid) return { error: "Those sign-in details do not match.", email };
 
   await resetRateLimit("login");
   await createSession(user.id);
