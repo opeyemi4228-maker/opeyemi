@@ -63,6 +63,70 @@ export const wordsOnMarble = {
 
   editions: [
     {
+      slug: "the-grasshopper-principle",
+      line: "You will never take a land you feel too small for.",
+      date: "2026-12-29",
+      title: "The Grasshopper Principle",
+      subtitle: "You will never take a land you feel too small for.",
+      summary: "You will never take a land you feel too small for.",
+      body: [
+        { type: "p", text: "Moses sent 12 men to spy out Canaan." },
+        { type: "p", text: "Same land. Same 40 days. Same giants." },
+        { type: "p", text: "10 came back and said, “We be not able.”" },
+        { type: "p", text: "Caleb, with Joshua beside him, said:" },
+        {
+          type: "verse",
+          text: "Let us go up at once, and possess it; for we are well able to overcome it.",
+          ref: "Numbers 13:30",
+        },
+        { type: "p", text: "They all saw the giants. The difference was how they saw THEMSELVES." },
+        {
+          type: "verse",
+          text: "...and we were in our own sight as grasshoppers, and so we were in their sight.",
+          ref: "Numbers 13:33",
+        },
+        {
+          type: "p",
+          text: "**The 10 measured the giants against themselves. Joshua and Caleb measured the giants against God.**",
+        },
+        {
+          type: "list",
+          intro: "Before you call anything impossible:",
+          items: [
+            {
+              title: "Separate the fact from the verdict",
+              body: "“There are giants” is a fact. “We cannot” is a verdict. Never submit your fear as a fact.",
+            },
+            {
+              title: "Check the size you gave yourself",
+              body: "If you walk into the room as a grasshopper, you will price, speak and negotiate like one.",
+            },
+            {
+              title: "Choose who interprets for you",
+              body: "10 voices made a whole nation weep in one night. The majority can be sincere and still be WRONG.",
+            },
+          ],
+        },
+        {
+          type: "p",
+          text: "In business, two people will study the same hard market. One closes the file. The other opens shop.",
+        },
+        {
+          type: "p",
+          text: "In leadership, your people will borrow your eyes. Be careful what you show them.",
+        },
+        { type: "p", text: "Now see how it ended." },
+        {
+          type: "p",
+          text: "45 years later, Caleb was 85. He asked for the same mountain where the giants lived:",
+        },
+        { type: "verse", text: "Now therefore give me this mountain...", ref: "Joshua 14:12" },
+        { type: "p", text: "And he drove them out." },
+        { type: "p", text: "**What 10 men used as an excuse, Caleb collected as an ADDRESS.**" },
+        { type: "close", lines: ["2027 is 3 days away.", "What report are you carrying into it?"] },
+      ],
+    },
+    {
       slug: "the-ye-are-gods-principle",
       line: "Know who you are, or you will live like who you are not.",
       date: "2026-12-28",
